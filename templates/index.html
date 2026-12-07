@@ -149,7 +149,27 @@
   .h29-foot .cols b{color:var(--h29-ink);font-weight:600}
   .h29-foot .baseline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;border-top:1px solid var(--h29-line);margin-top:1.6rem;padding-top:1.1rem;font-size:.7rem;letter-spacing:.08em}
 
-  .h29-between{margin:3rem 0;font-style:italic;color:var(--h29-muted);font-size:1.1rem}
+  .h29-line{margin:3.4rem 0 0;font-weight:300;font-style:italic;font-size:clamp(2rem,6vw,4rem);line-height:1.05;letter-spacing:-.015em}
+  .h29-now{margin-top:3rem;border-top:2px solid var(--h29-ink)}
+  .h29-now h2,.h29-newhead h2{font-family:var(--h29-mono);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--h29-accent);font-weight:400;margin:0;padding:1rem 0 .6rem}
+  .h29-nrow{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1rem;padding:1rem 0;border-top:1px solid var(--h29-line)}
+  .h29-nrow .t{font-size:clamp(1.3rem,3.4vw,2rem);font-weight:300;line-height:1.1}
+  .h29-nrow .t em{display:block;font-style:normal;font-family:var(--h29-sans);font-size:.92rem;color:var(--h29-muted);line-height:1.5;margin-top:.35rem}
+  .h29-nrow .y{font-family:var(--h29-mono);font-size:.76rem;color:var(--h29-muted);text-align:right}
+  .h29-nrow:hover .t{color:var(--h29-accent);font-style:italic}
+  .h29-nrow:hover .t em{font-style:normal;color:var(--h29-muted)}
+  @media(max-width:560px){.h29-nrow{grid-template-columns:1fr}.h29-nrow .y{text-align:left}}
+  .h29-newhead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  .h29-newhead a{font-family:var(--h29-mono);font-size:.76rem;color:var(--h29-muted)}
+  .h29-newhead a:hover{color:var(--h29-accent)}
+  .h29-new{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 1.4rem;margin-top:.8rem}
+  @media(max-width:860px){.h29-new{grid-template-columns:repeat(2,1fr)}}
+  .h29-work{display:flex;flex-direction:column;gap:.25rem}
+  .h29-work img{width:100%;aspect-ratio:1;object-fit:contain;background:#efeae2;margin-bottom:.5rem}
+  .h29-work .t{font-size:1.05rem;line-height:1.2}
+  .h29-work .m{font-family:var(--h29-sans);font-size:.8rem;color:var(--h29-muted);line-height:1.35}
+  .h29-work .y{font-family:var(--h29-mono);font-size:.72rem;color:var(--h29-muted)}
+  .h29-work:hover .t{color:var(--h29-accent)}
 </style>
 {% endblock %}
 
@@ -181,17 +201,18 @@
 {# Project-type works are year subsections, not leaf pages; count them too. #}
 {% set_global n_proj = 0 %}
 {% for d in [painting, printmaking, installation, sculpture, exhibitions, philosophy, book_binding, other] %}{% for yp in d.subsections %}{% set ys = get_section(path=yp) %}{% set yc = ys.subsections | length %}{% set_global n_proj = n_proj + yc %}{% endfor %}{% endfor %}
-{% set works_count = n_pt + n_pr + n_in + n_sc + n_ex + n_ph + n_bb + n_ot + n_proj %}
+{# The count is the archive's (scripts/archive_now.py), not this site's July copy. #}
+{% set archive = load_data(path="data/archive.json") %}
+{% set elsewhere = load_data(path="data/elsewhere.toml") %}
+{% set works_count = archive.total %}
 
 {% set_global edition_numeral = "" %}
 {% if live | length > 0 %}{% set ed = live | first %}{% set_global edition_numeral = ed.extra.numeral %}{% endif %}
 
-{% set recent_painting = painting.pages | sort(attribute="title") | reverse | sort(attribute="date") | reverse | slice(end=6) %}
-{% set archive_rest = printmaking.pages | concat(with=installation.pages) | concat(with=sculpture.pages) | concat(with=exhibitions.pages) | concat(with=philosophy.pages) | concat(with=book_binding.pages) | concat(with=other.pages) | sort(attribute="title") | reverse | sort(attribute="date") | reverse | slice(end=6) %}
 
 <div class="h29">
   <header class="h29-mast">
-    <div class="kicker"><span><a href="{{ get_url(path='/oeuvre/painting/') }}">Painting</a> · <a href="{{ get_url(path='/oeuvre/printmaking/') }}">Printmaking</a> · <a href="{{ get_url(path='/oeuvre/installation/') }}">Installation</a></span><span>Est. 2003 — Present</span></div>
+    <div class="kicker"><span><a href="{{ get_url(path='/oeuvre/painting/') }}">Painting</a> · <a href="{{ get_url(path='/oeuvre/printmaking/') }}">Printmaking</a> · <a href="{{ get_url(path='/oeuvre/installation/') }}">Installation</a></span></div>
     <h1>Kyle&nbsp;Parker<br>Cunning<span class="amp">h</span>am</h1>
     <div class="sub">
       <a href="{{ get_url(path='/oeuvre/') }}">The Oeuvre</a>
@@ -255,31 +276,30 @@
       </footer>
     </article>
   {% else %}
-    <p class="h29-between">Between seasons — the front page is being composed anew. Meanwhile, the archive below keeps everything.</p>
+    {# No edition is live. The line is the first sentence of Kyle's About page. #}
+    <p class="h29-line">I paint the life I live.</p>
+    <section class="h29-now" aria-labelledby="now-h">
+      <h2 id="now-h">Now</h2>
+      {% for pl in elsewhere.place %}
+      <a class="h29-nrow" href="{{ pl.url }}">
+        <span class="t">{{ pl.name }}<em>{{ pl.what }}</em></span>
+        <span class="y">{{ pl.host }} ↗</span>
+      </a>
+      {% endfor %}
+    </section>
   {% endif %}
 
-  <section class="h29-index">
-    <div class="h29-grid">
-      <div class="h29-col">
-        <h2>Recent Painting</h2>
-        {% for page in recent_painting %}
-          <a class="h29-row" href="{{ page.permalink }}">
-            <span class="n">{{ loop.index }}</span>
-            <span class="t">{{ page.title }}<em>Painting</em></span>
-            <span class="y">{{ page.date | date(format="%Y") }}</span>
-          </a>
-        {% endfor %}
-      </div>
-      <div class="h29-col">
-        <h2>Across the Archive</h2>
-        {% for page in archive_rest %}
-          <a class="h29-row" href="{{ page.permalink }}">
-            <span class="n">{{ loop.index }}</span>
-            <span class="t">{{ page.title }}</span>
-            <span class="y">{{ page.date | date(format="%Y") }}</span>
-          </a>
-        {% endfor %}
-      </div>
+  <section class="h29-index" aria-labelledby="newest-h">
+    <div class="h29-newhead"><h2 id="newest-h">Newest in the archive</h2><a href="{{ config.extra.archive_url }}">All {{ archive.total }} works ↗</a></div>
+    <div class="h29-new">
+      {% for w in archive.newest %}
+      <a class="h29-work" href="{{ w.url }}">
+        <img src="{{ w.thumb }}" alt="" loading="lazy" decoding="async">
+        <span class="t">{{ w.title }}</span>
+        <span class="m">{{ w.medium }}</span>
+        <span class="y">{{ w.year }}</span>
+      </a>
+      {% endfor %}
     </div>
   </section>
 
@@ -326,7 +346,7 @@
     </div>
     <div>
       <h2 class="foot-h">Contact</h2>
-      <p><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a><a rel="me" href="https://merveilles.town/@kpc">Mastodon</a><a href="{{ get_url(path='/about/') }}">About</a><a href="{{ get_url(path='/collect/') }}">Collect</a></p>
+      <p><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a><a rel="me" href="https://merveilles.town/@kpc">Mastodon</a><a href="https://instagram.com/kyleparkercunningham">Instagram</a><a href="https://www.youtube.com/@kyleparkercunningham">YouTube</a><a href="{{ get_url(path='/about/') }}">About</a><a href="{{ get_url(path='/collect/') }}">Collect</a></p>
     </div>
     <div>
       <h2 class="foot-h">The Archive</h2>
@@ -350,8 +370,11 @@
       {% set n_ot = other.pages | length %}
       {% set_global n_proj = 0 %}
       {% for d in [painting, printmaking, installation, sculpture, exhibitions, philosophy, book_binding, other] %}{% for yp in d.subsections %}{% set ys = get_section(path=yp) %}{% set yc = ys.subsections | length %}{% set_global n_proj = n_proj + yc %}{% endfor %}{% endfor %}
-      {% set works_count = n_pt + n_pr + n_in + n_sc + n_ex + n_ph + n_bb + n_ot + n_proj %}
-      <p><a href="{{ get_url(path='/oeuvre/') }}"><b>{{ works_count }}</b> works catalogued</a><br><a href="{{ get_url(path='/oeuvre/painting/') }}"><b>{{ n_pt }}</b> paintings</a><br>{% if live | length > 0 %}{% set ed = live | first %}<a href="{{ ed.permalink }}">Season <b>{{ ed.extra.numeral }}</b> live now</a>{% else %}<a href="{{ get_url(path='/editions/') }}">Between seasons</a>{% endif %}</p>
+      {# The count is the archive's (scripts/archive_now.py), not this site's July copy. #}
+{% set archive = load_data(path="data/archive.json") %}
+{% set elsewhere = load_data(path="data/elsewhere.toml") %}
+{% set works_count = archive.total %}
+      <p><a href="{{ get_url(path='/oeuvre/') }}"><b>{{ works_count }}</b> works catalogued</a><br><a href="{{ get_url(path='/oeuvre/painting/') }}"><b>{{ archive.by_category.painting }}</b> paintings</a><br>{% if live | length > 0 %}{% set ed = live | first %}<a href="{{ ed.permalink }}">Season <b>{{ ed.extra.numeral }}</b> live now</a>{% else %}<a href="{{ get_url(path='/editions/') }}">Between seasons</a>{% endif %}</p>
     </div>
     <div>
       <h2 class="foot-h">This Page</h2>
@@ -359,7 +382,7 @@
     </div>
   </div>
   <div class="baseline">
-    <span>&copy; {{ now() | date(format="%Y") }} Kyle Parker Cunningham — all works &amp; words</span>
+    <span>&copy; 2003–{{ now() | date(format="%Y") }} Kyle Parker Cunningham — all works &amp; words</span>
     <span>The homepage is a work; the archive keeps everything.</span>
   </div>
 </footer>

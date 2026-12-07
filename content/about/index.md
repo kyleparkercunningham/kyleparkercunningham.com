@@ -37,7 +37,6 @@ Phone: 575.519.4773
 [instagram](https://instagram.com/kyleparkercunningham) & [facebook](https://facebook.com/kyleparkercunningham): @kyleparkercunningham  
 mastodon: [https://merveilles.town/@kpc](https://merveilles.town/@kpc)
 
-See Also: [https://intentionallyconfusing.com](https://intentionallyconfusing.com)  
 Represented by: [Truth or Consequences Contemporary](https://torc.art) — Truth or Consequences, NM  
 Also showing at: [Sun and Dust](https://sunanddust.gallery) — Santa Fe, NM  
 

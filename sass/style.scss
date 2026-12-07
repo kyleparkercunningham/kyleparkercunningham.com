@@ -914,3 +914,7 @@ table.ledger {
   a:hover { color: var(--ink); border-color: var(--ink); }
   span a { color: inherit; border-color: var(--line); }
 }
+
+/* Cinema: the line that points at the channel, above the older films. */
+.film-channel { font-family: "Inconsolata", monospace; font-size: 0.82rem; letter-spacing: 0.06em; margin: 1.6rem 0 2.4rem; }
+.film-channel a { border-bottom: 1px solid currentColor; padding-bottom: 2px; text-decoration: none; }

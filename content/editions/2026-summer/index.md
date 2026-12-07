@@ -5,9 +5,10 @@ date = 2026-06-21
 [extra]
 kind = "season"
 numeral = "XIII"
-status = "live"
+status = "retired"
+retired = "2026-12-06"
 published = "2026-07-06"
-lifespan = "Lives June — September 2026"
+lifespan = "lived June — September 2026"
 cover = ""
 cover_alt = ""
 cover_tag = "Season XIII — Summer, 2026"

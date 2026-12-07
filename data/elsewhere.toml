@@ -1,0 +1,39 @@
+# The other places Kyle's work lives. The front page and every footer read
+# this list, so a new place is added once, here. `what` is a plain label of
+# fact, written by Claude; Kyle's to change.
+
+[[place]]
+name = "The 1000"
+what = "A thousand works, each priced at its number"
+url = "https://1000.torc.art"
+host = "1000.torc.art"
+
+[[place]]
+name = "Films"
+what = "New films and paint talks, on YouTube"
+url = "https://www.youtube.com/@kyleparkercunningham"
+host = "youtube.com"
+
+[[place]]
+name = "Talking to Myself"
+what = "Small language models trained on his words, talking to each other"
+url = "https://talking.kyleparkercunningham.com"
+host = "talking.kyleparkercunningham.com"
+
+[[place]]
+name = "Code poem"
+what = "Poems written in code, typed by hand and replayed"
+url = "https://code-poem.torc.art"
+host = "code-poem.torc.art"
+
+[[place]]
+name = "The shop"
+what = "Paintings, prints and books for sale"
+url = "https://shop.torc.art"
+host = "shop.torc.art"
+
+[[place]]
+name = "Instagram"
+what = "A film or a reel most days"
+url = "https://instagram.com/kyleparkercunningham"
+host = "@kyleparkercunningham"
