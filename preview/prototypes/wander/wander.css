@@ -1,0 +1,127 @@
+/* Wander. One moment owns the screen; threads lead on from it. */
+:root{
+  --bar:calc(1.95rem + env(safe-area-inset-bottom));
+  --ctl:2.9rem;
+  --gut:1.25rem;
+  --maxh:62vh;
+}
+@supports (height:100dvh){:root{--maxh:62dvh}}
+
+body{min-height:100vh}
+.top{position:absolute;top:0;left:0;padding:1rem var(--gut);z-index:5}
+.top .name{text-decoration:none;color:var(--ink);font-size:.66rem;letter-spacing:.22em}
+
+#stage{position:relative;padding:3.4rem 0 calc(var(--bar) + var(--ctl) + 1.5rem);overflow-x:hidden}
+.failed{text-align:center;padding:30vh 1rem}
+
+/* ---- the view and its turn ---- */
+.view{max-width:84rem;margin:0 auto;padding:0 var(--gut);transition:opacity .2s ease-out,transform .22s ease-out;will-change:opacity,transform}
+.view.out{opacity:0;transition-duration:.14s}
+.view.out.to-left{transform:translateX(-14px)}
+.view.out.to-right{transform:translateX(14px)}
+.view.enter{opacity:0;transition:none}
+.view.enter.from-right{transform:translateX(22px)}
+.view.enter.from-left{transform:translateX(-22px)}
+
+/* ---- images ---- */
+.img{position:relative;aspect-ratio:var(--ar);overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease-out}
+.img.in img{opacity:1}
+.img.big{width:min(100%,calc(var(--maxh) * var(--r)));margin:0 auto}
+.img.big img{object-fit:contain}
+
+/* ---- a work ---- */
+.moment.work .cap{max-width:36rem;margin:1.5rem auto 0}
+.title{font-family:var(--sans);font-weight:600;font-size:1rem;letter-spacing:.01em;line-height:1.3;margin:0 0 .3rem}
+.cap>.fact{margin:0 0 .15rem}
+.cap>.words{font-size:1.32rem;line-height:1.38;margin:1.4rem 0 .4rem}
+.aside-line{display:block;text-decoration:none;border-top:1px solid var(--rule);padding:.95rem 0 .8rem;margin-top:1rem}
+.aside-line .words{display:block;font-size:1.14rem;line-height:1.4;margin-bottom:.3rem}
+.aside-line:hover .words{color:var(--hot)}
+.aside-talk{display:block;text-decoration:none;color:var(--hot);padding:.55rem 0;border-top:1px solid var(--rule);margin-top:.6rem}
+
+/* ---- a line ---- */
+.moment.line{min-height:calc(100vh - 13rem);display:flex;flex-direction:column;justify-content:center;max-width:56rem;margin:0 auto;padding:1rem 0 1.5rem}
+.line-text{margin:0 0 1.4rem;font-weight:400;letter-spacing:-.012em;text-wrap:balance;hyphens:none}
+.size-xl{font-size:clamp(2.3rem,9.5vw,5.8rem);line-height:1.06}
+.size-l{font-size:clamp(1.95rem,6.6vw,4.3rem);line-height:1.1}
+.size-m{font-size:clamp(1.55rem,4.7vw,3.05rem);line-height:1.18}
+
+/* ---- a talk passage ---- */
+.moment.talk{max-width:34rem;margin:0 auto;padding-top:1.2rem}
+.talk-head{margin:0 0 1.4rem;color:var(--ink)}
+.passage{font-size:1.2rem;line-height:1.55;margin:0 0 1rem;hanging-punctuation:first}
+.moment.talk>.fact:not(.talk-head){margin:0}
+
+.thumbs{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.6rem}
+.thumb{display:block;width:6.5rem;text-decoration:none}
+.thumb .img{margin-bottom:.4rem}
+.thumb .fact{display:block;font-size:.68rem;line-height:1.35}
+.thumb:hover .fact{color:var(--hot)}
+
+/* ---- threads ---- */
+.threads{max-width:36rem;margin:2.6rem auto 0;border-bottom:1px solid var(--rule)}
+.thread{display:block;text-decoration:none;border-top:1px solid var(--rule);padding:.85rem 0 .9rem;min-height:3.2rem;-webkit-tap-highlight-color:transparent}
+.why{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.03em;color:var(--hot);margin-bottom:.45rem}
+.thread.away{padding:1rem 0}
+.thread.away .why{color:var(--ink);margin:0}
+.thread.away .why::after{content:" \2192"}
+.pv{display:flex;align-items:center;gap:.85rem}
+.pv .img{width:3.3rem;height:3.3rem;aspect-ratio:auto;flex:none}
+.pv-words{font-family:var(--serif);font-size:1.04rem;line-height:1.32}
+.pv-title{font-family:var(--sans);font-size:.84rem;line-height:1.3}
+.pv-col{display:flex;flex-direction:column;gap:.3rem}
+.pv-fact{font-family:var(--mono);font-size:.68rem;letter-spacing:.03em;color:var(--muted)}
+.thread:hover .pv-words,.thread:hover .pv-title,.thread:focus-visible .pv-words{color:var(--hot)}
+.thread:active{background:var(--paper-2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+
+/* ---- the path controls, in thumb reach ---- */
+.controls{position:fixed;left:0;right:0;bottom:var(--bar);height:var(--ctl);z-index:30;display:flex;justify-content:space-between;align-items:stretch;background:var(--paper);border-top:1px solid var(--rule)}
+.controls button{border:0;background:none;font-family:var(--mono);font-size:.8rem;letter-spacing:.03em;padding:0 1.3rem;min-width:3.4rem;cursor:pointer}
+.controls button:disabled{opacity:.25;cursor:default}
+#count{color:var(--hot);margin-left:.25rem}
+
+/* ---- your path ---- */
+#drawer{position:fixed;left:0;right:0;top:0;bottom:var(--bar);z-index:40;background:rgba(30,26,22,0);transition:background .25s}
+#drawer.open{background:rgba(30,26,22,.22)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:82%;overflow-y:auto;background:var(--paper);border-top:2px solid var(--ink);transform:translateY(100%);transition:transform .26s ease-out;padding-bottom:1rem}
+#drawer.open .sheet{transform:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--gut) .2rem}
+.sheet-head button{border:0;background:none;font-family:var(--mono);font-size:.8rem;padding:.5rem 0 .5rem 1rem;cursor:pointer}
+.trail{display:flex;gap:.4rem;overflow-x:auto;padding:.9rem var(--gut) 1rem;scrollbar-width:thin}
+.chip{flex:none;height:3.5rem;min-width:3.5rem;display:flex;align-items:center;text-decoration:none;border:1px solid var(--rule);background:var(--paper)}
+.chip .img{width:3.5rem;height:100%;aspect-ratio:auto}
+.chip.spoken{border-style:dashed}
+.chip.here{outline:2px solid var(--hot);outline-offset:1px}
+.chip-words{font-family:var(--serif);font-size:.7rem;line-height:1.2;width:8rem;padding:.2rem .45rem}
+.chip-mark{font-family:var(--mono);font-size:.62rem;color:var(--muted);padding:0 .6rem}
+.sheet-body{padding:0 var(--gut);display:grid;gap:1.4rem}
+.sub{margin:.2rem 0 .5rem;color:var(--muted)}
+.noticed .row{margin:0 0 .3rem;font-family:var(--mono);font-size:.8rem;line-height:1.45}
+.noticed .k{display:inline-block;min-width:7.5rem;color:var(--muted)}
+.switches{display:flex;gap:.6rem;flex-wrap:wrap}
+.switches button{border:1px solid var(--ink);background:none;font-family:var(--mono);font-size:.8rem;padding:.6rem .95rem;cursor:pointer;min-height:2.75rem}
+#adapt[aria-checked="true"] .state{color:var(--hot)}
+#forget:active{background:var(--ink);color:var(--paper)}
+
+/* ---- wider screens: the moment owns the page, threads in the margin ---- */
+@media (min-width:960px){
+  :root{--gut:2.5rem;--maxh:calc(100vh - 9.5rem)}
+  @supports (height:100dvh){:root{--maxh:calc(100dvh - 9.5rem)}}
+  #stage{padding-bottom:calc(var(--bar) + 2rem)}
+  .view{display:grid;grid-template-columns:minmax(0,1fr) 18.5rem;gap:4.5rem;align-items:start}
+  .threads{margin:0;position:sticky;top:3.4rem;align-self:start;margin-top:calc(var(--maxh) * .25)}
+  .moment.line{min-height:calc(100vh - 9rem);padding:0}
+  .moment.talk{padding-top:4rem;max-width:36rem}
+  .passage{font-size:1.3rem}
+  .controls{left:auto;top:.35rem;bottom:auto;right:var(--gut);height:2.4rem;background:transparent;border:0}
+  .controls button{padding:0 .7rem;min-width:0}
+  .sheet{left:auto;width:30rem;top:0;max-height:none;border-top:0;border-left:2px solid var(--ink);transform:translateX(100%)}
+  .sheet-head{padding-top:1.4rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .view,.view.out,.img img,.sheet,#drawer{transition:none!important;transform:none!important}
+  #drawer:not(.open) .sheet{visibility:hidden}
+}

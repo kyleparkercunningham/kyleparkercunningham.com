@@ -363,8 +363,13 @@
 
   // The first whole sentence, never cut inside one. Whole text if no stop.
   function firstSentence(text) {
-    var m = /^[\s\S]*?[.!?…]+["'”’)\]]*(?=\s|$)/.exec(text || "");
-    return m ? m[0].trim() : (text || "").trim();
+    // Stops after fewer than three words ("Mr.", "Yeah.") don't end it.
+    var re = /[.!?…]+["'”’)\]]*(?=\s|$)/g, t = text || "", m;
+    while ((m = re.exec(t))) {
+      var s = t.slice(0, m.index + m[0].length).trim();
+      if (s.split(/\s+/).length >= 3) return s;
+    }
+    return t.trim();
   }
 
   function mulberry(seed) {
@@ -502,8 +507,12 @@
     } else if (m.kind === "line") {
       p.appendChild(el("span", "pv-words", firstSentence(m.line.text)));
     } else {
-      p.appendChild(el("span", "pv-words", firstSentence(m.para.text)));
-      p.appendChild(el("span", "pv-title", m.talk.name));
+      // a transcript with no stop for hundreds of words: name the talk instead
+      var fs = firstSentence(m.para.text);
+      var col = el("span", "pv-col");
+      if (fs.length <= 220) col.appendChild(el("span", "pv-words", fs));
+      col.appendChild(el("span", "pv-fact", m.talk.name + " · spoken, transcribed"));
+      p.appendChild(col);
     }
     return p;
   }
