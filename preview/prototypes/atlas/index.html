@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Atlas · Kyle Parker Cunningham</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .w{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,2.6rem) 5rem}
+  header.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:1.2rem 0 .9rem;border-bottom:1px solid var(--ink)}
+  header.top a{text-decoration:none}
+  .crumb{font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+  .crumb a{border-bottom:1px solid var(--rule)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,9vw,6.5rem);line-height:.95;letter-spacing:-.015em;margin:clamp(1.6rem,5vh,3.2rem) 0 .6rem}
+  h1.title{font-style:italic;font-size:clamp(2.2rem,6vw,4.4rem)}
+  .sub{margin:0 0 1.6rem}
+  .sect{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-top:1px solid var(--ink);padding:.6rem 0 0;margin:2.6rem 0 1.1rem}
+  .sect .fact a{border-bottom:1px solid var(--rule);text-decoration:none}
+
+  /* the field of themes: each word sized by how much of him is on it */
+  .field{display:flex;flex-wrap:wrap;gap:.1em .7em;align-items:baseline;margin:1.4rem 0 1rem;line-height:1.02}
+  .field a{font-family:var(--serif);text-decoration:none;letter-spacing:-.01em;white-space:nowrap;transition:color .15s}
+  .field a:hover{color:var(--hot)}
+  .field a sup{font-family:var(--mono);font-size:.62rem;letter-spacing:.03em;color:var(--muted);margin-left:.25em;vertical-align:top;position:relative;top:.5em}
+
+  /* what just arrived, and where it landed */
+  .arr{display:grid;grid-template-columns:7.2rem 1fr;gap:.2rem 1.2rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+  .arr .when{font-family:var(--mono);font-size:.72rem;color:var(--muted);padding-top:.3rem}
+  .arr .what{font-family:var(--sans);font-weight:600;font-size:1.02rem;text-decoration:none}
+  .arr .what:hover{color:var(--hot)}
+  .arr .landed{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:.15rem;line-height:1.7}
+  .arr .landed a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .arr .landed a:hover{color:var(--hot);border-color:var(--hot)}
+  @media(max-width:560px){.arr{grid-template-columns:1fr}}
+
+  /* a theme page: everything on it, mixed */
+  .mix{columns:3 19rem;column-gap:2.4rem}
+  .it{break-inside:avoid;margin:0 0 2rem;display:block;text-decoration:none}
+  .it img{width:100%;height:auto}
+  .it .cap{margin-top:.4rem}
+  .it .cap i{font-family:var(--serif);font-size:1.02rem;color:var(--ink);letter-spacing:0}
+  blockquote{margin:0;font-family:var(--serif)}
+  .it.line blockquote{font-size:1.7rem;line-height:1.16}
+  .it.line.g3 blockquote{font-size:2.2rem;line-height:1.1}
+  .it.pass blockquote{font-size:1.14rem;line-height:1.42;border-left:1px solid var(--ink);padding-left:.9rem}
+  .it:hover .cap,.it:hover .cap i{color:var(--hot)}
+  .more{font-family:var(--mono);font-size:.78rem;background:none;border:1px solid var(--ink);padding:.4rem .9rem;cursor:pointer;margin:.6rem 0 0}
+  .more:hover{background:var(--ink);color:var(--paper)}
+
+  /* a work page */
+  .work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.6rem);align-items:start;margin-top:1.6rem}
+  @media(max-width:820px){.work{grid-template-columns:1fr}}
+  .work figure{margin:0;position:sticky;top:1rem}
+  @media(max-width:820px){.work figure{position:static}}
+  .sheet{border-top:1px solid var(--ink);margin:0 0 1.6rem}
+  .sheet div{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:.38rem 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.78rem}
+  .sheet dt{color:var(--muted)} .sheet dd{margin:0}
+  .sheet a{border-bottom:1px solid var(--rule);text-decoration:none}
+  .his{font-size:1.32rem;line-height:1.42;margin:0 0 1.4rem;white-space:pre-line}
+  .talk h3{font-family:var(--sans);font-weight:600;font-size:1.05rem;margin:0}
+  .talk p.t{font-family:var(--serif);font-size:1.22rem;line-height:1.46;margin:.9rem 0;max-width:34em}
+  .talk p.t span{font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-right:.6em;letter-spacing:.03em}
+  .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 0}
+  .chips a{font-family:var(--mono);font-size:.72rem;border:1px solid var(--rule);padding:.14rem .5rem;text-decoration:none;color:var(--muted)}
+  .chips a:hover{border-color:var(--hot);color:var(--hot)}
+  .thumbs{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+  .thumbs a{width:5.2rem;text-decoration:none}
+  .thumbs img{width:5.2rem;height:5.2rem;object-fit:cover}
+  .claude-note{margin:2.4rem 0 0 auto}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top">
+    <a class="label" href="#/">Kyle Parker Cunningham</a>
+    <span class="crumb" id="crumb"></span>
+  </header>
+  <main id="app"><p class="fact" style="margin-top:3rem">Gathering…</p></main>
+</div>
+<script>
+(function(){
+  var W, app=document.getElementById("app"), crumb=document.getElementById("crumb");
+  var workBy={}, lineBy={}, talkBy={};
+  var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function when(d){ if(!d) return "undated"; var p=d.split("-"); return p.length<3?p[0]:(+p[2])+" "+M[+p[1]-1]+" "+p[0]; }
+  function clock(t){ var m=Math.floor(t/60), s=Math.floor(t%60); return m+":"+(s<10?"0":"")+s; }
+  function img(w,big){ if(!w.thumb) return ""; var r=(w.w&&w.h)?(w.w+"/"+w.h):"1"; return '<img loading="lazy" decoding="async" src="'+esc(big?w.img:w.thumb)+'" alt="'+esc(w.alt)+'" style="aspect-ratio:'+r+';background:'+esc(w.color||"#ece7dc")+'">'; }
+  function note(html){ return '<aside class="claude-note"><span class="by">Claude’s note</span><p>'+html+'</p></aside>'; }
+  function shuffle(a,seed){ a=a.slice(); var s=seed||1; for(var i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; var j=Math.floor(s/233280*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+  function workItem(w){ return '<a class="it work-it" href="#/work/'+esc(w.slug)+'">'+img(w)+'<div class="cap fact"><i>'+esc(w.title)+'</i><br>'+esc([w.year,w.medium].filter(Boolean).join(" · "))+(w.talks.length?' · he talks about it':'')+'</div></a>'; }
+  function lineItem(l){ var to=l.works.length?'#/work/'+l.works[0]:'#/line/'+l.id; return '<a class="it line g'+l.grade+'" href="'+to+'"><blockquote>'+esc(l.text)+'</blockquote><div class="cap fact">'+esc(l.kind)+' · '+when(l.date)+' · '+l.mode+'</div></a>'; }
+  function passItem(t,i){ var p=t.paras[i]; return '<a class="it pass" href="#/talk/'+esc(t.id)+'"><blockquote>'+esc(p.text)+'</blockquote><div class="cap fact">Paint talk, '+esc(t.name)+' · '+when(t.date)+' · spoken, transcribed</div></a>'; }
+
+  function home(){
+    crumb.textContent="Atlas · built "+when(W.built.slice(0,10));
+    var names=Object.keys(W.themes), size=function(k){var t=W.themes[k];return t.lines.length+t.talks.length*2+t.works.length*2;};
+    var max=Math.max.apply(null,names.map(size)), min=Math.min.apply(null,names.map(size));
+    var field=shuffle(names,7).map(function(k){
+      var f=1.5+ (Math.sqrt(size(k))-Math.sqrt(min))/(Math.sqrt(max)-Math.sqrt(min))*4.2;
+      return '<a href="#/on/'+k+'" style="font-size:clamp('+(f*.55).toFixed(2)+'rem,'+(f*1.7).toFixed(2)+'vw,'+f.toFixed(2)+'rem)">'+k+'<sup>'+size(k)+'</sup></a>';
+    }).join(" ");
+    // what arrived, and where the rules put it
+    var arr=W.talks.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,8).map(function(t){
+      var ws=t.works.map(function(s){var w=workBy[s];return '<a href="#/work/'+s+'">'+esc(w.title)+'</a>'}).join(", ");
+      var th=t.themes.map(function(k){return '<a href="#/on/'+k+'">'+k+'</a>'}).join(" · ");
+      return '<div class="arr"><span class="when">'+when(t.date)+'</span><div><a class="what" href="#/talk/'+esc(t.id)+'">'+esc(t.name)+'</a><div class="landed">paint talk · '+t.words+' words · landed on '+(ws?ws+" and ":"")+th+'</div></div></div>';
+    }).join("");
+    var c=W.counts;
+    app.innerHTML='<h1>Atlas</h1><p class="fact sub">'+c.works+' works · '+c.lines+' lines · '+c.talks+' paint talks, '+c.talk_words.toLocaleString()+' words · '+c.films+' newest films</p>'+
+      '<div class="field">'+field+'</div>'+
+      '<div class="sect"><span class="label">Just arrived, and where it landed</span><span class="fact">no one placed these</span></div>'+arr+
+      '<div class="sect"><span class="label">Newest films</span><span class="fact"><a href="https://www.youtube.com/@kyleparkercunningham">the channel</a></span></div>'+
+      '<div class="mix">'+W.films.slice(0,6).map(function(f){return '<a class="it" href="'+esc(f.url)+'"><img loading="lazy" src="'+esc(f.thumb)+'" alt="" style="aspect-ratio:4/3;object-fit:cover;background:#ece7dc"><div class="cap fact"><i>'+esc(f.title)+'</i><br>'+when(f.date)+'</div></a>'}).join("")+'</div>'+
+      note("Each word above is a place. Its size is how much of Kyle is on it: his lines, passages of his paint talks, and works. When he records a new talk, the next build reads the transcript and it appears on its works and on every word it touches. The words themselves and the rules that sort things onto them are mine and crude, and his to change.");
+  }
+
+  function theme(k){
+    var t=W.themes[k]; if(!t){ home(); return; }
+    crumb.innerHTML='<a href="#/">Atlas</a> / on '+esc(k);
+    var items=[];
+    t.works.forEach(function(s){ items.push({k:"w",h:workItem(workBy[s])}); });
+    t.lines.forEach(function(id){ var l=lineBy[id]; items.push({k:"l",g:l.grade,h:lineItem(l)}); });
+    t.talks.forEach(function(p){ items.push({k:"p",h:passItem(talkBy[p[0]],p[1])}); });
+    // interleave so a page is never a wall of one kind
+    var by={w:[],l:[],p:[]}; items.forEach(function(i){by[i.k].push(i)});
+    by.l.sort(function(a,b){return b.g-a.g}); by.w=shuffle(by.w,k.length*13); by.p=shuffle(by.p,k.length*5);
+    var out=[],n=0; while(by.w.length||by.l.length||by.p.length){ var seq=["l","w","l","p","l","w"]; var kind=seq[n++%seq.length]; if(by[kind].length) out.push(by[kind].shift()); }
+    var shown=36;
+    function draw(){
+      app.innerHTML='<h1>'+esc(k)+'</h1><p class="fact sub">'+t.works.length+' works · '+t.lines.length+' lines · '+t.talks.length+' passages of talks</p>'+
+        '<div class="mix">'+out.slice(0,shown).map(function(i){return i.h}).join("")+'</div>'+
+        (shown<out.length?'<button class="more" id="more">'+(out.length-shown)+' more on '+esc(k)+'</button>':'')+
+        '<div class="sect"><span class="label">Other places</span></div><div class="chips">'+Object.keys(W.themes).filter(function(x){return x!==k}).map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>';
+      var m=document.getElementById("more"); if(m) m.onclick=function(){ shown+=48; var y=window.scrollY; draw(); window.scrollTo(0,y); };
+    }
+    draw();
+  }
+
+  function talkBlock(t,open){
+    return '<section class="talk"><h3><a href="#/talk/'+esc(t.id)+'" style="text-decoration:none">'+esc(t.name)+'</a></h3><p class="fact">Paint talk · '+when(t.date)+' · '+esc(t.place)+' · '+t.words+' words · spoken, transcribed, not yet checked by ear</p>'+
+      t.paras.slice(0,open?999:2).map(function(p){return '<p class="t"><span>'+clock(p.t)+'</span>'+esc(p.text)+'</p>'}).join("")+
+      (!open&&t.paras.length>2?'<p class="fact"><a href="#/talk/'+esc(t.id)+'">the whole talk, '+t.paras.length+' passages</a></p>':'')+'</section>';
+  }
+
+  function work(slug){
+    var w=workBy[slug]; if(!w){ home(); return; }
+    crumb.innerHTML='<a href="#/">Atlas</a> / work';
+    var rows=[["Made",w.date?when(w.date):w.year],["Medium",w.medium],["Size",w.dims],["Series",w.series.join(", ")]].filter(function(r){return r[1]});
+    var ls=w.lines.map(function(id){return lineBy[id]}), ts=w.talks.map(function(id){return talkBy[id]});
+    app.innerHTML='<h1 class="title">'+esc(w.title)+'</h1><div class="work"><figure>'+img(w,true)+'</figure><div>'+
+      '<dl class="sheet">'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join("")+'<div><dt>Record</dt><dd><a href="'+esc(w.url)+'">in the archive</a></dd></div></dl>'+
+      (w.text?'<p class="his">'+esc(w.text)+'</p>':'')+
+      ls.filter(function(l){return !w.text||w.text.indexOf(l.text)<0}).map(function(l){return '<div class="it line g'+l.grade+'"><blockquote>'+esc(l.text)+'</blockquote><div class="cap fact">'+esc(l.kind)+' · '+when(l.date)+'</div></div>'}).join("")+
+      ts.map(function(t){return talkBlock(t,ts.length===1)}).join("")+
+      (w.themes.length?'<div class="sect"><span class="label">It stands on</span></div><div class="chips">'+w.themes.map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>':'')+
+      (!w.text&&!ls.length&&!ts.length?note("Kyle has not yet said anything about this one that I hold. When he talks about it, it will be here."):'')+
+      '</div></div>';
+  }
+
+  function talk(id){
+    var t=talkBy[id]; if(!t){ home(); return; }
+    crumb.innerHTML='<a href="#/">Atlas</a> / paint talk';
+    app.innerHTML='<h1 class="title">'+esc(t.name)+'</h1>'+
+      (t.works.length?'<div class="thumbs">'+t.works.map(function(s){var w=workBy[s];return '<a href="#/work/'+s+'">'+img(w)+'<span class="fact">'+esc(w.title)+'</span></a>'}).join("")+'</div>':'')+
+      talkBlock(t,true)+
+      '<div class="sect"><span class="label">It landed on</span></div><div class="chips">'+t.themes.map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>'+
+      note("This is a machine’s transcript of Kyle talking while he paints. It mishears him in places and nobody has checked it against the recording. Passages that name other people are left out.");
+  }
+
+  function line(id){
+    var l=lineBy[id]; if(!l){ home(); return; }
+    crumb.innerHTML='<a href="#/">Atlas</a> / line';
+    app.innerHTML='<div class="it line g3" style="margin-top:4rem"><blockquote style="font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.04;max-width:20ch">'+esc(l.text)+'</blockquote><div class="cap fact" style="margin-top:1.2rem">'+esc(l.kind)+' · '+when(l.date)+' · '+l.mode+'</div></div>'+
+      '<div class="sect"><span class="label">It stands on</span></div><div class="chips">'+l.themes.map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>';
+  }
+
+  function route(){
+    var p=location.hash.replace(/^#\/?/,"").split("/");
+    if(p[0]==="on") theme(decodeURIComponent(p[1]||""));
+    else if(p[0]==="work") work(decodeURIComponent(p[1]||""));
+    else if(p[0]==="talk") talk(decodeURIComponent(p[1]||""));
+    else if(p[0]==="line") line(p[1]);
+    else home();
+    window.scrollTo(0,0);
+  }
+  fetch("../world.json").then(function(r){return r.json()}).then(function(d){
+    W=d; d.works.forEach(function(w){workBy[w.slug]=w}); d.lines.forEach(function(l){lineBy[l.id]=l}); d.talks.forEach(function(t){talkBy[t.id]=t});
+    window.addEventListener("hashchange",route); route();
+  }).catch(function(e){ app.innerHTML='<p class="fact" style="margin-top:3rem">The world file did not load.</p>'; });
+})();
+</script>
+<script src="../shared/bar.js" defer></script>
+</body>
+</html>

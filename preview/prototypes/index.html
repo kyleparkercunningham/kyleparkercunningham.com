@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Prototypes · Kyle Parker Cunningham</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  .w{max-width:980px;margin:0 auto;padding:0 clamp(1rem,4vw,2.6rem) 5rem}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,8vw,5rem);line-height:1;margin:2.4rem 0 .4rem}
+  .p{display:grid;grid-template-columns:9rem 1fr;gap:.4rem 1.6rem;padding:1.3rem 0;border-top:1px solid var(--ink);text-decoration:none}
+  .p:last-of-type{border-bottom:1px solid var(--ink)}
+  .p .n{font-family:var(--sans);font-weight:600;font-size:1.5rem}
+  .p:hover .n{color:var(--hot)}
+  .p .d{font-family:var(--mono);font-size:.8rem;line-height:1.6;color:var(--muted)}
+  .p .d b{color:var(--ink);font-weight:500}
+  @media(max-width:560px){.p{grid-template-columns:1fr}}
+  .claude-note{margin:2.2rem 0 0;max-width:60ch}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Four ways in</h1>
+  <p class="fact" id="built">One body of material, four sites over it</p>
+  <div style="margin-top:2rem">
+  <a class="p" href="/"><span class="n">Line</span><span class="d"><b>One of his lines fills the screen and changes.</b> Under it, the doors to everything else, and a page of all his lines. The nearest to a site that could go live this week.</span></a>
+  <a class="p" href="river/"><span class="n">River</span><span class="d"><b>Everything in time.</b> Works, lines, talks and films as one dated stream, newest first, with the shape of each year showing.</span></a>
+  <a class="p" href="wander/"><span class="n">Wander</span><span class="d"><b>No menu.</b> One thing at a time, and threads that lead on from it. It notices what you stay with and offers more of it; it says what it noticed, and forgets on request. Nothing leaves the browser.</span></a>
+  <a class="p" href="atlas/"><span class="n">Atlas</span><span class="d"><b>Words as places.</b> Each theme is a page that fills itself from his lines, his talks and his works. The front shows what just arrived and where it landed.</span></a>
+  </div>
+  <aside class="claude-note"><span class="by">Claude’s note</span><p>These are sketches to walk, not finished sites. All four read the same file, which is rebuilt from the archive, the paint talks in daybook, his lines and the film feed, so a new talk shows up in every one without being placed. The serif is always Kyle, word for word. Talk transcripts are a machine’s and unchecked. This address is private to him.</p></aside>
+</div>
+<script>
+fetch("world.json").then(function(r){return r.json()}).then(function(w){var c=w.counts;document.getElementById("built").textContent=c.works+" works · "+c.lines+" lines · "+c.talks+" paint talks · "+c.films+" newest films · gathered "+w.built.slice(0,16).replace("T"," at ");});
+</script>
+<script src="shared/bar.js" defer></script>
+</body>
+</html>
