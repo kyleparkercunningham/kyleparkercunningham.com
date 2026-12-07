@@ -44,10 +44,10 @@ SHOW = {
 # Never out, whatever the rule (machinery memory and PLAN.md § what stays out),
 # plus people: a line that names or addresses someone waits for a later pass.
 HELD = re.compile(
-    r"@\w|geronimo|flying cripple|olin|sara walker|jeannie|charley|\bjo\b|"
-    r"\b(mom|dad|mother|father|nana|wife|brother|sister)\b|"
+    r"@\w|geronimo|flying cripple|\bolin\b|sara walker|jeannie|charley|\bjo\b|"
+    r"\b(mom|dad|mother|father|nana|wife|sister)\b|\bbrother\b(?! printer)|"
     r"cancer|diagnos|surgery|hospital|medic|doctor|therap|depress|"
-    r"\$\d|dollars|rent\b|debt|bank|salary|income|stripe|paypal|venmo|http",
+    r"\$\d|dollars|\brent\b|\bdebt|\bbank\b|salary|\bincome|\bstripe\b|paypal|venmo|http",
     re.I,
 )
 

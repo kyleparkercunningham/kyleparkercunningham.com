@@ -1,5 +1,5 @@
 {
- "count": 1010,
+ "count": 1017,
  "lines": [
   {
    "id": "0241121753",
@@ -5235,6 +5235,23 @@
     "ref": "archive/instagram/posts/2018-10-12-first-layer-great-soft-light-on-this-rainy-desert-day-its-am.md",
     "at": "chars:947-1314",
     "title": "First layer. Great soft light on this rainy desert day. It’s amazing how three earth pigments paint"
+   }
+  },
+  {
+   "id": "c78c58ce1d",
+   "text": "The many layers are in essence different moments in time captured on the canvas.",
+   "date": "2018-10-13",
+   "year": "2018",
+   "mode": "written",
+   "kind": "Instagram",
+   "theme": "time",
+   "grade": 2,
+   "first_shown_here": false,
+   "source": {
+    "store": "brain",
+    "ref": "archive/instagram/posts/2018-10-13-shot-of-something-called-encapsulate-the-many-layers-are-in.md",
+    "at": "chars:782-1106",
+    "title": "#workinprogress shot of something called “encapsulate”. The many layers are in essence different mom"
    }
   },
   {
@@ -11868,6 +11885,23 @@
    }
   },
   {
+   "id": "c5367ef0fc",
+   "text": "They have my life etched into them and a thousand emotions from the different moments I painted them.",
+   "date": "2023-05-12",
+   "year": "2023",
+   "mode": "written",
+   "kind": "From his websites",
+   "theme": "painting",
+   "grade": 2,
+   "first_shown_here": false,
+   "source": {
+    "store": "brain",
+    "ref": "archive/repos/kyleparkercunningham.com/content/abstraction/index.md.md",
+    "at": "chars:1875-2466",
+    "title": "Abstraction"
+   }
+  },
+  {
    "id": "fefc685789",
    "text": "Realizing only that which is the moment, who we are right now, who we’ve been and who we will become.",
    "date": "2023-05-12",
@@ -16101,6 +16135,23 @@
    }
   },
   {
+   "id": "d241a387e9",
+   "text": "Books are meant to be carried around. They're portable. They're a little world — put them in your pocket, and they're an escape into an entirely different world.",
+   "date": "2026-06-13",
+   "year": "2026",
+   "mode": "spoken",
+   "kind": "Interview",
+   "theme": "books",
+   "grade": 3,
+   "first_shown_here": false,
+   "source": {
+    "store": "brain",
+    "ref": "inbox/processed/2026-06-14/KPC-interview-transcript-2026-06-13.md",
+    "at": "chars:12425-13085",
+    "title": "KPC-interview-transcript-2026-06-13"
+   }
+  },
+  {
    "id": "d97d07ee9b",
    "text": "Oil and watercolor feel like alchemy, whereas acrylic feels like industrialization.",
    "date": "2026-06-13",
@@ -16713,6 +16764,23 @@
    }
   },
   {
+   "id": "32f0d7fc14",
+   "text": "This is a different portion of my life, a different place, a different time, a different story. And yet it was definitely me.",
+   "date": "2026-09-27",
+   "year": "2026",
+   "mode": "spoken",
+   "kind": "Paint talk",
+   "theme": "time",
+   "grade": 3,
+   "first_shown_here": true,
+   "source": {
+    "store": "daybook",
+    "ref": "8J5755E94HV38JF1FS22MXK6BX",
+    "at": "t:218.18-279.65",
+    "title": "2026-09-27 three paintings and the library edition, A001_010"
+   }
+  },
+  {
    "id": "3db1a7f7d3",
    "text": "When you arrive there the art just emerges, it just flows out like without thinking.",
    "date": "2026-09-27",
@@ -16917,6 +16985,40 @@
    }
   },
   {
+   "id": "b39bdc7107",
+   "text": "the core concept is relaly that the life is the work - and so to fullfill that it has to be honest and almost entirely transparent.",
+   "date": "2026-09-27",
+   "year": "2026",
+   "mode": "typed",
+   "kind": "Writing",
+   "theme": "life",
+   "grade": 2,
+   "first_shown_here": false,
+   "source": {
+    "store": "brain",
+    "ref": "inbox/processed/2026-09-27/KPC-conversation-2026-09-27-ai-style-and-the-life.md",
+    "at": "chars:5004-6308",
+    "title": "Conversation, 2026-09-27 — AI, style, and the life as the work (Kyle's words, verbatim)"
+   }
+  },
+  {
+   "id": "c50ecabb5a",
+   "text": "Do everything a little bit different. It looks better. Lines should never be straight.",
+   "date": "2026-09-27",
+   "year": "2026",
+   "mode": "spoken",
+   "kind": "Paint talk",
+   "theme": "painting",
+   "grade": 3,
+   "first_shown_here": true,
+   "source": {
+    "store": "daybook",
+    "ref": "8J5755E94HV38JF1FS22MXK6BX",
+    "at": "t:309.03-335.74",
+    "title": "2026-09-27 three paintings and the library edition, A001_010"
+   }
+  },
+  {
    "id": "341a9ac937",
    "text": "Everything is a conspiracy theory on top of an allegation, on top of a hunch, on top of just wishful thinking.",
    "date": "2026-10-06",
@@ -17101,6 +17203,23 @@
     "ref": "said:348AHSMV5NTNMV4V6K84794SV2",
     "at": "chars:0-33",
     "title": "caption, 2026-10-19: films/reels/shorts/reel-39.toml"
+   }
+  },
+  {
+   "id": "54bf24e9ac",
+   "text": "dandelion seeds spreading genetic information over the environment. brother printer spreading printed words though the society.",
+   "date": "2026-10-19",
+   "year": "2026",
+   "mode": "typed",
+   "kind": "Film caption",
+   "theme": "seeds",
+   "grade": 2,
+   "first_shown_here": false,
+   "source": {
+    "store": "daybook",
+    "ref": "said:4P4JYB92NFVNWXG531WXXE4A2G",
+    "at": "chars:0-128",
+    "title": "caption, 2026-10-19: films/summer/shorts/summer-09.toml"
    }
   },
   {
