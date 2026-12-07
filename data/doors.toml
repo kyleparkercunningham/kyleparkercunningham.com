@@ -1,0 +1,70 @@
+# The ways into Kyle's world from the front page. `what` is a plain label of
+# fact, written by Claude; Kyle's to change. `theme` picks which of his lines
+# (data/said.json) the door shows; the line is labelled with its theme and
+# date, never as being about the place. `count` names a number the template
+# fills in from the build's own data.
+
+[[door]]
+name = "The work"
+what = "works, every one catalogued"
+count = "works"
+url = "https://archive.kyleparkercunningham.com"
+host = "the archive"
+theme = "painting"
+
+[[door]]
+name = "The words"
+what = "lines of his, each with its date"
+count = "said"
+url = "/said/"
+host = "on this site"
+theme = "mind"
+
+[[door]]
+name = "Films"
+what = "Films and paint talks, new most days"
+url = "https://www.youtube.com/@kyleparkercunningham"
+host = "youtube.com"
+theme = "light"
+
+[[door]]
+name = "Talking to Myself"
+what = "Small language models trained on his words, talking to each other"
+url = "https://talking.kyleparkercunningham.com"
+host = "the room"
+theme = "machines"
+
+[[door]]
+name = "The 1000"
+what = "A thousand works, each priced at its number"
+url = "https://1000.torc.art"
+host = "1000.torc.art"
+theme = "making"
+
+[[door]]
+name = "Survival Notes"
+what = "The current project"
+url = "/projects/survival-notes-from-the-near-future/"
+host = "on this site"
+theme = "future"
+
+[[door]]
+name = "Code poem"
+what = "Poems written in code, typed by hand and replayed"
+url = "https://code-poem.torc.art"
+host = "code-poem.torc.art"
+theme = "tools"
+
+[[door]]
+name = "The shop"
+what = "Paintings, prints and books for sale"
+url = "https://shop.torc.art"
+host = "shop.torc.art"
+theme = "objects"
+
+[[door]]
+name = "Instagram"
+what = "A film or a reel most days"
+url = "https://instagram.com/kyleparkercunningham"
+host = "@kyleparkercunningham"
+theme = "sky"

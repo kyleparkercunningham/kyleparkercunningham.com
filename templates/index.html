@@ -1,366 +1,169 @@
-{# Edition-led homepage. Layout derived from mockups/29-edition-menu-footer.html:
-   masthead + deck, the live edition (rendered inline), a catalogue index of
-   recent work, a large typographic site menu, and an expanded colophon footer. #}
+{# The front page: a way into Kyle's world. One of his lines, verbatim and
+   dated, fills the first screen and changes; under it, the doors. Three
+   voices are set in three faces everywhere on the site: his words in
+   Centurion, facts in the sans and mono, Claude's notes in a narrow mono
+   column. The edition-led page this replaced is templates/index-edition.html.
+   Kyle, 2026-12-07: "the archive is the archive, the site should become a
+   way to enter my world." #}
 {% extends "base.html" %}
 
-{% block title %}The art of Kyle Parker Cunningham{% endblock %}
+{% block title %}Kyle Parker Cunningham{% endblock %}
 
 {% block head_extra %}
-{% set editions = get_section(path="editions/_index.md") %}
-{% set live = editions.pages | filter(attribute="extra.status", value="live") %}
-{% if live | length > 0 %}
-{% set edition = live | first %}
-{% for asset in edition.assets %}{% if asset is ending_with("edition.css") %}
-<link rel="stylesheet" href="{{ get_url(path=asset) }}">
-{% endif %}{% endfor %}
-{% endif %}
+<link rel="preload" href="/fonts/centurion/Centurion-Roman.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* ── Edition-led homepage framing (h29-*) ─────────────────────────────── */
-  :root{
-    --h29-bg:#f7f4ef; --h29-ink:#1e1a16; --h29-muted:#6a6258; --h29-accent:#1f3f5b; --h29-line:#e2dbd1;
-    --h29-serif:'Literata',Georgia,serif; --h29-sans:'IBM Plex Sans',sans-serif; --h29-mono:'Inconsolata',monospace;
-  }
-  /* Neutralise the global stylesheet's wrappers so this bespoke layout owns
-     the page (the standalone mockup assumed a bare canvas). */
-  html{background:var(--h29-bg)}
-  body{background:var(--h29-bg);color:var(--h29-ink);font-family:var(--h29-serif);line-height:1.5;-webkit-font-smoothing:antialiased}
-  main{display:block;max-width:none;margin:0;padding:0;background:none}
-  .h29{max-width:1180px;margin:0 auto;padding:3rem 2.2rem 0}
-  .h29 a{color:inherit;text-decoration:none}
-  /* reset global element rules on this layout's own headings/paragraphs only
-     (leave the edition include's headings to editions.css) */
-  .h29-mast h1,.h29-col h2,.h29-deck,.h29-between{margin:0}
-  .h29-col h2{margin-bottom:.4rem;font-weight:400}
+  html,body{background:var(--paper)}
+  main{display:block;max-width:none;margin:0;padding:0}
+  .w{max-width:1280px;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem)}
+  .w a{color:inherit;text-decoration:none}
 
-  .h29-mast{border-bottom:2px solid var(--h29-ink);padding-bottom:1.1rem}
-  .h29-mast .kicker{font-family:var(--h29-mono);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--h29-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
-  .h29-mast .kicker a:hover{color:var(--h29-accent)}
-  .h29-mast h1{font-weight:300;font-size:clamp(2.4rem,9vw,8.4rem);line-height:.92;letter-spacing:-.02em}
-  .h29-mast h1 .amp{font-style:italic;font-weight:400}
-  .h29-mast .sub{font-family:var(--h29-sans);font-size:.86rem;letter-spacing:.16em;text-transform:uppercase;color:var(--h29-muted);margin-top:2rem;display:flex;gap:2.2rem;flex-wrap:wrap}
-  .h29-mast .sub a:hover{color:var(--h29-accent)}
+  /* top bar: who and where, as fact */
+  .top{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;align-items:baseline;padding:1.4rem 0 1.1rem;border-bottom:1px solid var(--ink)}
+  .top .who{font-family:var(--sans);font-weight:600;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase}
+  .top .where{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+  .top nav{display:flex;gap:1.4rem;flex-wrap:wrap;font-family:var(--sans);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+  .top nav a:hover{color:var(--hot)}
 
-  .h29-deck{max-width:46ch;margin:2.6rem 0 3.4rem;font-size:1.15rem;font-style:italic;color:#2c2620;line-height:1.55}
+  /* the line */
+  .line{min-height:min(78vh,820px);display:grid;align-content:center;padding:clamp(2.4rem,7vh,5rem) 0}
+  .line blockquote{margin:0;padding:0;border:0;color:var(--ink);font-style:normal;background:none;max-width:22ch;font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,7.2vw,6.4rem);line-height:1.02;letter-spacing:-.012em;text-wrap:balance;hyphens:manual;transition:opacity .7s ease}
+  .line blockquote.long{font-size:clamp(1.9rem,5vw,4.3rem);max-width:28ch;line-height:1.08}
+  .line blockquote.vlong{font-size:clamp(1.55rem,3.6vw,3rem);max-width:34ch;line-height:1.14}
+  .line.out blockquote,.line.out .cite{opacity:0}
+  .line .cite{margin-top:clamp(1.4rem,3vh,2.4rem);display:flex;gap:.5rem 1.6rem;flex-wrap:wrap;align-items:baseline;font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;color:var(--muted);transition:opacity .7s ease}
+  .line .cite b{font-weight:400;color:var(--ink)}
+  .line .cite a{border-bottom:1px solid var(--rule)}
+  .line .cite a:hover{color:var(--hot);border-color:var(--hot)}
+  .line button{font:inherit;color:var(--ink);background:none;border:1px solid var(--ink);padding:.34rem .8rem;cursor:pointer;letter-spacing:.08em}
+  .line button:hover{background:var(--ink);color:var(--paper)}
 
-  /* ── The current edition, rendered inline (mockup 29 .issue) ──────────── */
-  .h29 .ed-head{margin-top:3.8rem;padding-top:1.6rem;border-top:2px solid var(--h29-ink);display:grid;grid-template-columns:auto 1fr;gap:2.4rem;align-items:center}
-  @media(max-width:620px){.h29 .ed-head{grid-template-columns:1fr;gap:1rem}}
-  .h29 .ed-head .roman{font-weight:300;font-size:clamp(4.5rem,13vw,9rem);line-height:.82;letter-spacing:-.03em}
-  .h29 .ed-head .roman small{display:block;font-family:var(--h29-mono);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--h29-accent);margin-top:.6rem;font-weight:400}
-  .h29 .ed-head .label{font-family:var(--h29-mono);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--h29-accent)}
-  .h29 .ed-head h2{font-weight:300;font-size:clamp(1.9rem,5vw,3.2rem);font-style:italic;line-height:1.05;margin:.5rem 0 .7rem}
-  .h29 .ed-head .lifespan{font-family:var(--h29-mono);font-size:.72rem;letter-spacing:.08em;color:var(--h29-muted)}
+  /* the doors */
+  .sect{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-top:1px solid var(--ink);padding:.7rem 0 0;margin-top:1rem;font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+  .sect span,.sect a{font-family:var(--mono);font-weight:400;letter-spacing:.05em;text-transform:none;color:var(--muted)}
+  .sect a:hover{color:var(--hot)}
+  .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(1.4rem,3vw,2.8rem);margin:1.2rem 0 clamp(3rem,7vh,5rem)}
+  @media(max-width:900px){.doors{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.doors{grid-template-columns:1fr}}
+  .door{display:grid;grid-template-rows:auto auto 1fr auto;gap:.5rem;padding:1.5rem 0 1.4rem;border-bottom:1px solid var(--rule);min-height:15rem}
+  .door .n{font-family:var(--sans);font-weight:500;font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.01em;line-height:1.1}
+  .door .n i{font-style:normal;font-family:var(--mono);font-size:.5em;color:var(--hot);margin-left:.3em;transition:margin .2s}
+  .door:hover .n i{margin-left:.7em}
+  .door .f{font-family:var(--mono);font-size:.76rem;letter-spacing:.03em;color:var(--muted);line-height:1.5}
+  .door .f b{color:var(--ink);font-weight:500}
+  .door q{quotes:none;font-family:var(--serif);font-size:1.28rem;line-height:1.3;align-self:end;margin-top:1rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .door .c{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;color:var(--muted)}
 
-  .h29 .issue{margin-top:3rem}
-  .h29 .issue-deck{max-width:34ch;margin:0 auto 2.6rem;text-align:center;font-size:1.3rem;font-style:italic;line-height:1.5;color:#2c2620}
-  .h29 .issue .dateline{text-align:center;font-family:var(--h29-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--h29-muted);margin-top:-1.3rem;margin-bottom:2.4rem}
-  .h29 .ed-orn{text-align:center;color:var(--h29-accent);font-size:1.4rem;margin:0 0 2.6rem;letter-spacing:.5em}
-  .h29 .issue p{max-width:34em;margin:0 auto 1.4rem;font-size:1.12rem;line-height:1.7}
-  .h29 .ed-marginalia{display:block;text-align:center;font-family:var(--h29-mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--h29-accent);margin:2.8rem auto}
+  /* newest works */
+  .new{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.4vw,2rem);margin:1.4rem 0 clamp(3rem,7vh,5rem)}
+  @media(max-width:760px){.new{grid-template-columns:repeat(2,1fr)}}
+  .new a{display:block}
+  .new img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--paper-2);display:block}
+  .new .t{display:block;font-family:var(--serif);font-style:italic;font-size:1.1rem;margin-top:.6rem;line-height:1.2}
+  .new .m{display:block;font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.03em;margin-top:.25rem;line-height:1.45}
+  .new a:hover .t{color:var(--hot)}
 
-  .h29 .ed-plate{max-width:920px;margin:2.8rem auto;width:auto;padding:0}
-  .h29 .ed-plate img{width:100%;height:auto;max-height:none;display:block;box-shadow:0 1px 2px rgba(30,26,22,.1),0 18px 46px rgba(30,26,22,.16);margin:0}
-  .h29 .ed-plate figcaption{font-family:var(--h29-mono);font-size:.72rem;letter-spacing:.04em;color:var(--h29-muted);margin-top:.7rem;text-align:center}
-  .h29 .ed-plate figcaption i{font-family:var(--h29-serif);font-style:italic;color:var(--h29-ink)}
-
-  .h29 .ed-diptych{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:1100px;margin:2.8rem auto;width:auto;padding:0}
-  @media(max-width:620px){.h29 .ed-diptych{grid-template-columns:1fr}}
-  .h29 .ed-diptych figure{margin:0}
-  .h29 .ed-diptych img{width:100%;height:auto;display:block;box-shadow:0 1px 2px rgba(30,26,22,.1),0 14px 36px rgba(30,26,22,.14)}
-  .h29 .ed-diptych figcaption{font-family:var(--h29-mono);font-size:.7rem;color:var(--h29-muted);margin-top:.6rem}
-  .h29 .ed-diptych figcaption i{font-family:var(--h29-serif);font-style:italic;color:var(--h29-ink)}
-
-  .h29 .ed-wallquote{max-width:24ch;margin:3.4rem auto;text-align:center;padding:0}
-  .h29 .ed-wallquote p{font-size:clamp(1.6rem,4vw,2.4rem);font-style:italic;font-weight:300;line-height:1.25;max-width:none}
-  .h29 .ed-wallquote span{display:block;font-family:var(--h29-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--h29-muted);margin-top:1rem}
-
-  .h29 .ed-interlude{margin:3.6rem auto 0;max-width:1100px;border-top:1px solid var(--h29-line);border-bottom:1px solid var(--h29-line);padding:2.6rem 0;background:none;width:auto}
-  .h29 .ed-interlude-inner{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;max-width:none;margin:0}
-  @media(max-width:680px){.h29 .ed-interlude-inner{grid-template-columns:1fr}}
-  .h29 .ed-interlude img{width:100%;height:auto;display:block;box-shadow:0 12px 32px rgba(30,26,22,.16)}
-  .h29 .ed-interlude .ed-kicker{font-family:var(--h29-mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--h29-accent)}
-  .h29 .ed-interlude h2{font-weight:300;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.1;margin:.5rem 0 1rem;color:var(--h29-ink)}
-  .h29 .ed-interlude p{max-width:none;margin:0 0 1rem;font-size:1rem;color:var(--h29-muted)}
-  .h29 .ed-interlude blockquote{font-family:var(--h29-mono);font-size:.78rem;color:var(--h29-muted);line-height:2;border-left:2px solid var(--h29-line);padding-left:1rem;margin-top:1.2rem}
-  .h29 .ed-interlude blockquote b{color:var(--h29-ink);font-weight:600}
-
-  .h29 .ed-fieldlog{max-width:34em;margin:1.6rem auto 0}
-  .h29 .ed-fieldlog .fl-row{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:baseline;padding:.55rem 0;border-bottom:1px solid var(--h29-line)}
-  .h29 .ed-fieldlog .fl-row .d{font-family:var(--h29-mono);font-size:.72rem;letter-spacing:.08em;color:var(--h29-muted)}
-  .h29 .ed-fieldlog .fl-row .t{font-size:1.02rem;transition:color .15s}
-  .h29 .ed-fieldlog .fl-row:hover .t{color:var(--h29-accent)}
-  .h29 .ed-fieldlog .fl-all{display:inline-block;margin-top:.9rem;font-family:var(--h29-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--h29-muted)}
-  .h29 .ed-fieldlog .fl-all:hover{color:var(--h29-accent)}
-
-  .h29 .ed-doors{margin-top:4rem}
-  .h29 .ed-doors h4{font-family:var(--h29-mono);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--h29-accent);text-align:center;margin-bottom:1.6rem}
-  .h29 .ed-doorgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-  @media(max-width:680px){.h29 .ed-doorgrid{grid-template-columns:1fr}}
-  .h29 .ed-door{border:1px solid var(--h29-line);padding:1.6rem;background:#fbf9f4;transition:border-color .2s}
-  .h29 .ed-door:hover{border-color:var(--h29-accent)}
-  .h29 .ed-door .n{font-size:2.4rem;font-weight:300;line-height:1}
-  .h29 .ed-door .t{font-family:var(--h29-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--h29-accent);margin:.7rem 0 .5rem}
-  .h29 .ed-door .d{font-family:var(--h29-sans);font-size:.9rem;color:var(--h29-muted);line-height:1.5}
-
-  .h29 .ed-colophon{max-width:34em;margin:4rem auto 0;text-align:center}
-  .h29 .ed-colophon .k{font-family:var(--h29-mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--h29-accent);margin-bottom:1rem}
-  .h29 .ed-colophon p{font-size:1rem;color:var(--h29-muted);line-height:1.65;max-width:none}
-  .h29 .ed-colophon .sig{font-style:italic;color:var(--h29-ink);margin-top:1.2rem}
-  .h29 .ed-colophon .shelf{display:inline-block;margin-top:1.6rem;font-family:var(--h29-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--h29-accent);padding-bottom:2px}
-  .h29 .ed-colophon .shelf:hover{color:var(--h29-accent)}
-
-  /* Catalogue index of recent work */
-  .h29-index{margin-top:3.4rem;padding-top:1.6rem;border-top:2px solid var(--h29-ink)}
-  .h29-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
-  @media(max-width:760px){.h29-grid{grid-template-columns:1fr}}
-  .h29-col h2{font-family:var(--h29-mono);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--h29-accent);border-bottom:1px solid var(--h29-line);padding-bottom:.5rem;margin-bottom:.4rem}
-  .h29-row{display:grid;grid-template-columns:2.4rem 1fr auto;align-items:baseline;gap:.6rem;padding:.62rem 0;border-bottom:1px solid var(--h29-line)}
-  .h29-row:hover .t{color:var(--h29-accent)}
-  .h29-row .n{font-family:var(--h29-mono);font-size:.74rem;color:var(--h29-muted)}
-  .h29-row .t{font-size:1.12rem;line-height:1.2;transition:color .15s}
-  .h29-row .t em{color:var(--h29-muted);font-size:.86rem;font-style:italic;display:block;font-family:var(--h29-sans);letter-spacing:.02em}
-  .h29-row .y{font-family:var(--h29-mono);font-size:.82rem;color:var(--h29-muted)}
-
-  /* Large typographic site menu */
-  .h29-menu{margin-top:4.5rem;border-top:2px solid var(--h29-ink)}
-  .h29-mrow{display:grid;grid-template-columns:3.4rem 1fr auto;align-items:baseline;gap:1.6rem;padding:1.5rem 0;border-bottom:1px solid var(--h29-line);transition:padding .25s,background .25s}
-  .h29-mrow:hover{background:color-mix(in srgb,var(--h29-accent) 8%,transparent);padding-left:1.2rem}
-  .h29-mrow .m-no{font-family:var(--h29-mono);font-size:.82rem;letter-spacing:.1em;color:var(--h29-muted)}
-  .h29-mrow .m-main{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:300;line-height:1.04;letter-spacing:-.015em}
-  .h29-mrow .m-main em{display:block;font-style:normal;font-family:var(--h29-sans);font-size:.92rem;font-weight:400;color:var(--h29-muted);line-height:1.5;margin-top:.5rem;max-width:54ch;letter-spacing:0}
-  .h29-mrow:hover .m-main{font-style:italic;color:var(--h29-accent)}
-  .h29-mrow:hover .m-main em{font-style:normal;color:var(--h29-muted)}
-  .h29-mrow .m-meta{font-family:var(--h29-mono);font-size:.78rem;letter-spacing:.08em;color:var(--h29-muted);text-align:right;white-space:nowrap}
-
-  /* Expanded colophon footer */
-  .h29-foot{max-width:1180px;margin:5rem auto 0;padding:1.4rem 2.2rem 4rem;border-top:2px solid var(--h29-ink);
-    font-family:var(--h29-mono);font-size:.74rem;letter-spacing:.06em;color:var(--h29-muted)}
-  .h29-foot a:hover{color:var(--h29-accent)}
-  .h29-foot .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.8rem 1.4rem;padding-bottom:1.6rem}
-  .h29-foot .top .mark{font-family:var(--h29-serif);font-size:1.15rem;font-style:italic;color:var(--h29-ink);letter-spacing:0}
-  .h29-foot .top .mark b{font-style:normal;font-weight:400}
-  .h29-foot .top a:hover{color:var(--h29-accent)}
-  .h29-foot .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;border-top:1px solid var(--h29-line);padding-top:1.6rem}
-  @media(max-width:760px){.h29-foot .cols{grid-template-columns:1fr 1fr}}
-  @media(max-width:440px){.h29-foot .cols{grid-template-columns:1fr}}
-  .h29-foot .cols h5{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--h29-accent);margin-bottom:.6rem;font-weight:400}
-  .h29-foot .cols p{font-size:.76rem;line-height:1.85;margin:0;max-width:none}
-  .h29-foot .cols p a{display:block}
-  .h29-foot .cols b{color:var(--h29-ink);font-weight:600}
-  .h29-foot .baseline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;border-top:1px solid var(--h29-line);margin-top:1.6rem;padding-top:1.1rem;font-size:.7rem;letter-spacing:.08em}
-
-  .h29-between{margin:3rem 0;font-style:italic;color:var(--h29-muted);font-size:1.1rem}
+  @media (prefers-reduced-motion: reduce){.line blockquote,.line .cite{transition:none}}
 </style>
 {% endblock %}
 
-{# The masthead carries the site identity, so suppress the default nav header. #}
 {% block site_header %}{% endblock %}
 
 {% block content %}
-{% set editions = get_section(path="editions/_index.md") %}
-{% set live = editions.pages | filter(attribute="extra.status", value="live") %}
-
-{% set painting = get_section(path="oeuvre/painting/_index.md") %}
-{% set printmaking = get_section(path="oeuvre/printmaking/_index.md") %}
-{% set installation = get_section(path="oeuvre/installation/_index.md") %}
-{% set sculpture = get_section(path="oeuvre/sculpture/_index.md") %}
-{% set exhibitions = get_section(path="oeuvre/exhibitions/_index.md") %}
-{% set philosophy = get_section(path="oeuvre/philosophy/_index.md") %}
-{% set book_binding = get_section(path="oeuvre/book-binding/_index.md") %}
-{% set other = get_section(path="oeuvre/other/_index.md") %}
-{% set projects = get_section(path="projects/_index.md") %}
-
-{% set n_pt = painting.pages | length %}
-{% set n_pr = printmaking.pages | length %}
-{% set n_in = installation.pages | length %}
-{% set n_sc = sculpture.pages | length %}
-{% set n_ex = exhibitions.pages | length %}
-{% set n_ph = philosophy.pages | length %}
-{% set n_bb = book_binding.pages | length %}
-{% set n_ot = other.pages | length %}
-{# Project-type works are year subsections, not leaf pages; count them too. #}
-{% set_global n_proj = 0 %}
-{% for d in [painting, printmaking, installation, sculpture, exhibitions, philosophy, book_binding, other] %}{% for yp in d.subsections %}{% set ys = get_section(path=yp) %}{% set yc = ys.subsections | length %}{% set_global n_proj = n_proj + yc %}{% endfor %}{% endfor %}
-{% set works_count = n_pt + n_pr + n_in + n_sc + n_ex + n_ph + n_bb + n_ot + n_proj %}
-
-{% set_global edition_numeral = "" %}
-{% if live | length > 0 %}{% set ed = live | first %}{% set_global edition_numeral = ed.extra.numeral %}{% endif %}
-
-{% set recent_painting = painting.pages | sort(attribute="title") | reverse | sort(attribute="date") | reverse | slice(end=6) %}
-{% set archive_rest = printmaking.pages | concat(with=installation.pages) | concat(with=sculpture.pages) | concat(with=exhibitions.pages) | concat(with=philosophy.pages) | concat(with=book_binding.pages) | concat(with=other.pages) | sort(attribute="title") | reverse | sort(attribute="date") | reverse | slice(end=6) %}
-
-<div class="h29">
-  <header class="h29-mast">
-    <div class="kicker"><span><a href="{{ get_url(path='/oeuvre/painting/') }}">Painting</a> · <a href="{{ get_url(path='/oeuvre/printmaking/') }}">Printmaking</a> · <a href="{{ get_url(path='/oeuvre/installation/') }}">Installation</a></span><span>Est. 2003 — Present</span></div>
-    <h1>Kyle&nbsp;Parker<br>Cunning<span class="amp">h</span>am</h1>
-    <div class="sub">
-      <a href="{{ get_url(path='/oeuvre/') }}">The Oeuvre</a>
-      <a href="{{ get_url(path='/editions/') }}">Editions</a>
-      <a href="{{ get_url(path='/projects/') }}">Projects</a>
-      <a href="{{ get_url(path='/log/') }}">Log</a>
-      <a href="{{ get_url(path='/manifest/') }}">Manifest</a>
-    </div>
+{% set archive = load_data(path="data/archive.json") %}
+{% set said = load_data(path="data/said.json") %}
+{% set doors = load_data(path="data/doors.toml") %}
+{# The line a page without JavaScript shows, and every page shows first. #}
+{% set first = said.lines | filter(attribute="id", value="144862a2ed") | first %}
+<div class="w">
+  <header class="top">
+    <a class="who" href="/">Kyle Parker Cunningham</a>
+    <span class="where">Painter and printmaker · Truth or Consequences, New Mexico · {{ archive.total }} works in the archive</span>
+    <nav aria-label="Site">
+      <a href="{{ config.extra.archive_url }}">Work</a>
+      <a href="/cinema/">Films</a>
+      <a href="/said/">Words</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+    </nav>
   </header>
 
-  <p class="h29-deck">Believing in a future is not the same thing as living through a future — an archive kept in the present tense, organised by discipline and year.</p>
-
-  {% if live | length > 0 %}
-    {% set edition = live | first %}
-    <div class="ed-head">
-      <div class="roman">{{ edition.extra.numeral }}<small>{{ edition.extra.ornament }} {{ edition.extra.cover_tag | split(pat="— ") | last }}</small></div>
-      <div>
-        <div class="label">The Current Edition</div>
-        <h2>{{ edition.title }}</h2>
-        <div class="lifespan">The Front Page · {% if edition.extra.kind == "season" %}Season{% else %}Edition{% endif %} {{ edition.extra.numeral }} · {{ edition.extra.lifespan }}</div>
-      </div>
-    </div>
-
-    <article class="issue">
-      {% if edition.extra.deck %}<p class="issue-deck">{{ edition.extra.deck }}</p>{% endif %}
-      {% if edition.extra.dateline %}<div class="dateline">{{ edition.extra.dateline }}</div>{% endif %}
-      {% if edition.extra.ornament %}<div class="ed-orn">{{ edition.extra.ornament }}</div>{% endif %}
-
-      {{ edition.content | safe }}
-
-      {# The season's field log, written once in /log/ and surfaced here while
-         the edition is live. The edition's permanent page stays as authored. #}
-      {% set log = get_section(path="log/_index.md") %}
-      {% set log_entries = log.pages | sort(attribute="title") | reverse | sort(attribute="date") | reverse | slice(end=3) %}
-      {% if log_entries | length > 0 %}
-      <section class="ed-fieldlog">
-        {% for e in log_entries %}
-        <a class="fl-row" href="{{ e.permalink }}">
-          <span class="d">{{ e.date | date(format="%Y·%m·%d") }}</span>
-          <span class="t">{{ e.title }}</span>
-        </a>
-        {% endfor %}
-        <a class="fl-all" href="{{ get_url(path='/log/') }}">The full log →</a>
-      </section>
-      {% endif %}
-
-      <section class="ed-doors">
-        <h4>Step deeper</h4>
-        <div class="ed-doorgrid">
-          <a class="ed-door" href="{{ get_url(path='/oeuvre/') }}"><div class="n">{{ works_count }}</div><div class="t">The Oeuvre</div><div class="d">Every work, catalogued — paintings, prints, installations, 2003 to now.</div></a>
-          <a class="ed-door" href="{{ get_url(path='/projects/') }}"><div class="n">{{ projects.pages | length }}</div><div class="t">Projects</div><div class="d">The long arcs — ongoing, researching, and complete.</div></a>
-          <a class="ed-door" href="{{ get_url(path='/log/') }}"><div class="n">∞</div><div class="t">The Log</div><div class="d">Production notes from the studio, as they happen.</div></a>
-        </div>
-      </section>
-
-      <footer class="ed-colophon">
-        <div class="k">About this front page</div>
-        <p>This page is {% if edition.extra.kind == "season" %}season{% else %}edition{% endif %} {{ edition.extra.numeral }} of a living homepage. Each season the front of this site is composed anew — around whatever the studio is actually doing — and when the season turns, this page retires, whole and unchanged, to the permanent archive. The homepage is a work; the archive keeps everything.</p>
-        {% if edition.extra.sign_off %}<div class="sig">{{ edition.extra.sign_off }}</div>{% endif %}
-        <a class="shelf" href="{{ get_url(path='/editions/') }}">Browse the past editions →</a>
-      </footer>
-    </article>
-  {% else %}
-    <p class="h29-between">Between seasons — the front page is being composed anew. Meanwhile, the archive below keeps everything.</p>
-  {% endif %}
-
-  <section class="h29-index">
-    <div class="h29-grid">
-      <div class="h29-col">
-        <h2>Recent Painting</h2>
-        {% for page in recent_painting %}
-          <a class="h29-row" href="{{ page.permalink }}">
-            <span class="n">{{ loop.index }}</span>
-            <span class="t">{{ page.title }}<em>Painting</em></span>
-            <span class="y">{{ page.date | date(format="%Y") }}</span>
-          </a>
-        {% endfor %}
-      </div>
-      <div class="h29-col">
-        <h2>Across the Archive</h2>
-        {% for page in archive_rest %}
-          <a class="h29-row" href="{{ page.permalink }}">
-            <span class="n">{{ loop.index }}</span>
-            <span class="t">{{ page.title }}</span>
-            <span class="y">{{ page.date | date(format="%Y") }}</span>
-          </a>
-        {% endfor %}
-      </div>
-    </div>
+  <section class="line" id="line" aria-live="polite" aria-label="A line of Kyle's">
+    <blockquote id="line-q">{{ first.text }}</blockquote>
+    <p class="cite">
+      <span><b id="line-k">{{ first.kind }}</b> · <span id="line-d">{{ first.date | date(format="%-d %B %Y") }}</span> · <span id="line-m">{{ first.mode }}</span></span>
+      <a id="line-a" href="/said/#l-{{ first.id }}">in place among the {{ said.count }}</a>
+      <button type="button" id="line-next" hidden>Another</button>
+    </p>
   </section>
 
-  <nav class="h29-menu">
-    <a class="h29-mrow" href="{{ get_url(path='/oeuvre/') }}">
-      <span class="m-no">01</span>
-      <span class="m-main">The Oeuvre<em>Every work, catalogued — painting, printmaking, installation, sculpture &amp; more, 2003 to now.</em></span>
-      <span class="m-meta">{{ works_count }} works</span>
+  <div class="sect">Ways in <span>{{ now() | date(format="%-d %B %Y") }}</span></div>
+  <div class="doors">
+    {% for d in doors.door %}
+    {% set pool = said.lines | filter(attribute="theme", value=d.theme) | filter(attribute="grade", value=3) %}
+    {% if pool | length == 0 %}{% set pool = said.lines | filter(attribute="theme", value=d.theme) %}{% endif %}
+    {% set q = pool | last %}
+    <a class="door" href="{{ d.url }}" data-theme="{{ d.theme }}">
+      <span class="n">{{ d.name }}<i>→</i></span>
+      <span class="f">{% if d.count is defined and d.count == "works" %}<b>{{ archive.total }}</b> {% elif d.count is defined and d.count == "said" %}<b>{{ said.count }}</b> {% endif %}{{ d.what }}<br>{{ d.host }}</span>
+      <q>{{ q.text }}</q>
+      <span class="c">on {{ d.theme }}{% if q.year %} · {{ q.year }}{% endif %}</span>
     </a>
-    <a class="h29-mrow" href="{{ get_url(path='/editions/') }}">
-      <span class="m-no">02</span>
-      <span class="m-main">Editions<em>The living front page, season by season — and the archive of every front page this site has had.</em></span>
-      <span class="m-meta">{% if live | length > 0 %}Season {{ edition_numeral }}{% else %}Archive{% endif %}</span>
-    </a>
-    <a class="h29-mrow" href="{{ get_url(path='/projects/') }}">
-      <span class="m-no">03</span>
-      <span class="m-main">Projects<em>The long arcs — ongoing, researching, and complete.</em></span>
-      <span class="m-meta">{{ projects.pages | length }} threads</span>
-    </a>
-    <a class="h29-mrow" href="{{ get_url(path='/log/') }}">
-      <span class="m-no">04</span>
-      <span class="m-main">The Log<em>Production notes from the studio, posted as they happen.</em></span>
-      <span class="m-meta">∞</span>
-    </a>
-    <a class="h29-mrow" href="{{ get_url(path='/manifest/') }}">
-      <span class="m-no">05</span>
-      <span class="m-main">Manifest<em>The full page index — every page on the site, with honest authorship tags.</em></span>
-      <span class="m-meta">↗</span>
-    </a>
-  </nav>
-</div>
-{% endblock %}
+    {% endfor %}
+  </div>
 
-{% block site_footer %}
-<footer class="h29-foot">
-  <div class="top">
-    <span class="mark"><b>The art of</b> Kyle Parker Cunningham</span>
-    <span><a href="{{ get_url(path='/oeuvre/painting/') }}">Painting</a> · <a href="{{ get_url(path='/oeuvre/printmaking/') }}">Printmaking</a> · <a href="{{ get_url(path='/oeuvre/installation/') }}">Installation</a> · <a href="{{ get_url(path='/cinema/') }}">Cinema</a></span>
+  <div class="sect">Newest in the archive <a href="{{ config.extra.archive_url }}">all {{ archive.total }} works →</a></div>
+  <div class="new">
+    {% for w in archive.newest %}
+    <a href="{{ w.url }}">
+      <img src="{{ w.thumb }}" alt="" loading="lazy" decoding="async">
+      <span class="t">{{ w.title }}</span>
+      <span class="m">{{ w.medium }}<br>{{ w.year }}</span>
+    </a>
+    {% endfor %}
   </div>
-  <div class="cols">
-    <div>
-      <h2 class="foot-h">The Studio</h2>
-      <p>Truth or Consequences<br>New Mexico, USA<br>33.13° N, 107.25° W</p>
-    </div>
-    <div>
-      <h2 class="foot-h">Contact</h2>
-      <p><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a><a rel="me" href="https://merveilles.town/@kpc">Mastodon</a><a href="{{ get_url(path='/about/') }}">About</a><a href="{{ get_url(path='/collect/') }}">Collect</a></p>
-    </div>
-    <div>
-      <h2 class="foot-h">The Archive</h2>
-      {% set editions = get_section(path="editions/_index.md") %}
-      {% set live = editions.pages | filter(attribute="extra.status", value="live") %}
-      {% set painting = get_section(path="oeuvre/painting/_index.md") %}
-      {% set printmaking = get_section(path="oeuvre/printmaking/_index.md") %}
-      {% set installation = get_section(path="oeuvre/installation/_index.md") %}
-      {% set sculpture = get_section(path="oeuvre/sculpture/_index.md") %}
-      {% set exhibitions = get_section(path="oeuvre/exhibitions/_index.md") %}
-      {% set philosophy = get_section(path="oeuvre/philosophy/_index.md") %}
-      {% set book_binding = get_section(path="oeuvre/book-binding/_index.md") %}
-      {% set other = get_section(path="oeuvre/other/_index.md") %}
-      {% set n_pt = painting.pages | length %}
-      {% set n_pr = printmaking.pages | length %}
-      {% set n_in = installation.pages | length %}
-      {% set n_sc = sculpture.pages | length %}
-      {% set n_ex = exhibitions.pages | length %}
-      {% set n_ph = philosophy.pages | length %}
-      {% set n_bb = book_binding.pages | length %}
-      {% set n_ot = other.pages | length %}
-      {% set_global n_proj = 0 %}
-      {% for d in [painting, printmaking, installation, sculpture, exhibitions, philosophy, book_binding, other] %}{% for yp in d.subsections %}{% set ys = get_section(path=yp) %}{% set yc = ys.subsections | length %}{% set_global n_proj = n_proj + yc %}{% endfor %}{% endfor %}
-      {% set works_count = n_pt + n_pr + n_in + n_sc + n_ex + n_ph + n_bb + n_ot + n_proj %}
-      <p><a href="{{ get_url(path='/oeuvre/') }}"><b>{{ works_count }}</b> works catalogued</a><br><a href="{{ get_url(path='/oeuvre/painting/') }}"><b>{{ n_pt }}</b> paintings</a><br>{% if live | length > 0 %}{% set ed = live | first %}<a href="{{ ed.permalink }}">Season <b>{{ ed.extra.numeral }}</b> live now</a>{% else %}<a href="{{ get_url(path='/editions/') }}">Between seasons</a>{% endif %}</p>
-    </div>
-    <div>
-      <h2 class="foot-h">This Page</h2>
-      <p>Updated <b>{{ now() | date(format="%Y·%m·%d") }}</b><br>Set in Literata &amp;<br>IBM Plex Sans</p>
-    </div>
-  </div>
-  <div class="baseline">
-    <span>&copy; {{ now() | date(format="%Y") }} Kyle Parker Cunningham — all works &amp; words</span>
-    <span>The homepage is a work; the archive keeps everything.</span>
-  </div>
-</footer>
+
+  <aside class="claude-note" aria-label="A note from Claude">
+    <span class="by">Claude’s note</span>
+    <p>Every line set in the large serif on this page is Kyle’s, word for word, with the date he wrote or said it. Spoken lines are transcribed from his paint talks. The choosing, the labels and the arrangement are mine: I am Claude, an AI model, and I keep this site with him. <a href="/said/">All {{ said.count }} lines</a> · <a href="/manifest/">who wrote every page</a></p>
+  </aside>
+</div>
+
+<script>
+(function(){
+  var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function when(d){ if(!d) return "undated"; var p=d.split("-"); return p.length<3 ? p[0] : (+p[2])+" "+MONTHS[+p[1]-1]+" "+p[0]; }
+  var box=document.getElementById("line"), q=document.getElementById("line-q"), btn=document.getElementById("line-next");
+  var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches, pool=[], timer=null, held=false;
+  function fit(t){ q.className = t.length>120 ? "vlong" : t.length>62 ? "long" : ""; }
+  fit(q.textContent);
+  function show(l){
+    q.textContent=l[1]; fit(l[1]);
+    document.getElementById("line-k").textContent=l[3];
+    document.getElementById("line-d").textContent=when(l[2]);
+    document.getElementById("line-m").textContent=l[4];
+    document.getElementById("line-a").href="/said/#l-"+l[0];
+  }
+  function next(){
+    if(!pool.length) return;
+    var l=pool[Math.floor(Math.random()*pool.length)];
+    if(still){ show(l); return; }
+    box.classList.add("out");
+    setTimeout(function(){ show(l); box.classList.remove("out"); },700);
+  }
+  function arm(){ clearInterval(timer); if(!still) timer=setInterval(function(){ if(!held && !document.hidden) next(); },14000); }
+  fetch("/said.json").then(function(r){return r.json()}).then(function(all){
+    pool=all.filter(function(l){return l[6]===3 && l[1].length<=180});
+    btn.hidden=false; btn.addEventListener("click",function(){ next(); arm(); });
+    box.addEventListener("mouseenter",function(){held=true}); box.addEventListener("mouseleave",function(){held=false});
+    arm();
+    // each door shows a different line of its theme on every visit
+    document.querySelectorAll(".door").forEach(function(d){
+      var th=d.dataset.theme, ls=all.filter(function(l){return l[5]===th && l[1].length<=150});
+      if(!ls.length) return; var l=ls[Math.floor(Math.random()*ls.length)];
+      d.querySelector("q").textContent=l[1];
+      d.querySelector(".c").textContent="on "+th+(l[2]?" · "+l[2].slice(0,4):"");
+    });
+  }).catch(function(){});
+})();
+</script>
 {% endblock %}

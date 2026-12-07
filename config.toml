@@ -45,6 +45,7 @@ same_as = [
   "https://merveilles.town/@kpc",
   "https://instagram.com/kyleparkercunningham",
   "https://facebook.com/kyleparkercunningham",
+  "https://www.youtube.com/@kyleparkercunningham",
 ]
 # The catalogue of record. Works on this site link to it from their structured data.
 archive_url = "https://archive.kyleparkercunningham.com"

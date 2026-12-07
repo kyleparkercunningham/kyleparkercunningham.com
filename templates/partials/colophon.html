@@ -21,7 +21,9 @@
 {# Project-type works are year subsections, not leaf pages; count them too. #}
 {% set_global n_proj = 0 %}
 {% for d in [painting, printmaking, installation, sculpture, exhibitions, philosophy, book_binding, other] %}{% for yp in d.subsections %}{% set ys = get_section(path=yp) %}{% set yc = ys.subsections | length %}{% set_global n_proj = n_proj + yc %}{% endfor %}{% endfor %}
-{% set works_count = n_pt + n_pr + n_in + n_sc + n_ex + n_ph + n_bb + n_ot + n_proj %}
+{# The count is the archive's (scripts/archive_now.py), not this site's July copy. #}
+{% set archive = load_data(path="data/archive.json") %}
+{% set works_count = archive.total %}
 <footer class="foot">
   <div class="top">
     <span class="mark"><b>The art of</b> Kyle Parker Cunningham</span>
@@ -39,19 +41,19 @@
     </div>
     <div>
       <h2 class="foot-h">Contact</h2>
-      <p><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a><a rel="me" href="https://merveilles.town/@kpc">Mastodon</a><a href="{{ get_url(path='/about/') }}">About</a><a href="{{ get_url(path='/collect/') }}">Collect</a><a href="{{ get_url(path='/rss.xml') }}">RSS</a></p>
+      <p><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a><a rel="me" href="https://merveilles.town/@kpc">Mastodon</a><a href="https://instagram.com/kyleparkercunningham">Instagram</a><a href="https://www.youtube.com/@kyleparkercunningham">YouTube</a><a href="{{ get_url(path='/about/') }}">About</a><a href="{{ get_url(path='/collect/') }}">Collect</a><a href="{{ get_url(path='/rss.xml') }}">RSS</a></p>
     </div>
     <div>
       <h2 class="foot-h">The Archive</h2>
-      <p><a href="{{ get_url(path='/oeuvre/') }}"><b>{{ works_count }}</b> works catalogued</a><a href="{{ get_url(path='/oeuvre/painting/') }}"><b>{{ n_pt }}</b> paintings</a>{% if live | length > 0 %}{% set ed = live | first %}<a href="{{ ed.permalink }}">Season <b>{{ ed.extra.numeral }}</b> live now</a>{% else %}<a href="{{ get_url(path='/editions/') }}">Between seasons</a>{% endif %}</p>
+      <p><a href="{{ get_url(path='/oeuvre/') }}"><b>{{ works_count }}</b> works catalogued</a><a href="{{ get_url(path='/oeuvre/painting/') }}"><b>{{ archive.by_category.painting }}</b> paintings</a>{% if live | length > 0 %}{% set ed = live | first %}<a href="{{ ed.permalink }}">Season <b>{{ ed.extra.numeral }}</b> live now</a>{% else %}<a href="{{ get_url(path='/editions/') }}">Between seasons</a>{% endif %}</p>
     </div>
     <div>
       <h2 class="foot-h">This Page</h2>
-      <p>Updated <b>{{ now() | date(format="%Y·%m·%d") }}</b><br>Set in Literata &amp;<br>IBM Plex Sans</p>
+      <p>Updated <b>{{ now() | date(format="%Y·%m·%d") }}</b><br>Set in Centurion &amp;<br>IBM Plex Sans</p>
     </div>
   </div>
   <div class="baseline">
-    <span>&copy; {{ now() | date(format="%Y") }} Kyle Parker Cunningham — all works &amp; words</span>
-    <span>The homepage is a work; the archive keeps everything.</span>
+    <span>&copy; 2003–{{ now() | date(format="%Y") }} Kyle Parker Cunningham — all works &amp; words</span>
+    <span><a href="{{ get_url(path='/said/') }}">His words</a> are his; <a href="{{ get_url(path='/manifest/') }}">the Manifest</a> says who wrote every page.</span>
   </div>
 </footer>

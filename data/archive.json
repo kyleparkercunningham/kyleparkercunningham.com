@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-12-07",
+ "total": 386,
+ "by_category": {
+  "installation": 8,
+  "other": 4,
+  "painting": 157,
+  "printmaking": 130,
+  "sculpture": 1
+ },
+ "newest": [
+  {
+   "title": "adjacent",
+   "url": "https://archive.kyleparkercunningham.com/works/adjacent",
+   "year": "15 November 2026",
+   "medium": "Drypoint Intaglio Print with Chine-collé",
+   "thumb": "https://media.kyleparkercunningham.com/oeuvre/de1196e4-2e69-4d23-86be-f41673f3654b/a27b76b7-a096-47bd-82ab-e9e2f4cb4f1b-thumb.jpg"
+  },
+  {
+   "title": "hesitant",
+   "url": "https://archive.kyleparkercunningham.com/works/hesitant",
+   "year": "15 November 2026",
+   "medium": "Drypoint Intaglio Print with Chine-collé",
+   "thumb": "https://media.kyleparkercunningham.com/oeuvre/ffafc353-2100-45d5-a45a-3206d72f820a/427d7811-b650-4e24-ba09-357c3816f641-thumb.jpg"
+  },
+  {
+   "title": "impression",
+   "url": "https://archive.kyleparkercunningham.com/works/impression",
+   "year": "15 November 2026",
+   "medium": "Drypoint Intaglio Print with Chine-collé",
+   "thumb": "https://media.kyleparkercunningham.com/oeuvre/6f61987d-a2ad-415d-8124-3ee827db5b42/ce81da00-e42c-4dca-a2e1-3d2d697ebef6-thumb.jpg"
+  },
+  {
+   "title": "networks",
+   "url": "https://archive.kyleparkercunningham.com/works/networks",
+   "year": "15 November 2026",
+   "medium": "Drypoint Intaglio Print with Chine-collé",
+   "thumb": "https://media.kyleparkercunningham.com/oeuvre/f6ea4cab-0cfb-4de9-a1c6-56a5e7c7c622/af4dd22a-1799-43c6-a387-e04ab192219b-thumb.jpg"
+  },
+  {
+   "title": "Luna",
+   "url": "https://archive.kyleparkercunningham.com/works/luna-2026-6",
+   "year": "21 October 2026",
+   "medium": "Intaglio Drypoint Print",
+   "thumb": "https://media.kyleparkercunningham.com/oeuvre/83f17d19-afab-429b-b364-e6be5cb9a46b/50672a69-cdec-477f-94b4-fd27834f62ee-thumb.jpg"
+  },
+  {
+   "title": "absolute potential",
+   "url": "https://archive.kyleparkercunningham.com/works/absolute-potential",
+   "year": "4 August 2026",
+   "medium": "Gouache & Watercolor",
+   "thumb": "https://media.kyleparkercunningham.com/oeuvre/cd7a5d44-c48b-431d-9518-8f5574812344/c5547afe-4898-4162-a380-007db0a4eee2-thumb.jpg"
+  },
+  {
+   "title": "storm castle bluffs",
+   "url": "https://archive.kyleparkercunningham.com/works/storm-castle-bluffs",
+   "year": "31 July 2026",
+   "medium": "Gouache & Watercolor",
+   "thumb": "https://media.kyleparkercunningham.com/oeuvre/5c554ec6-94fb-4b68-87d1-43aca50d4464/93f9f8e1-d459-4e5b-98be-7b897e826cd9-thumb.jpg"
+  },
+  {
+   "title": "Evening Clouds",
+   "url": "https://archive.kyleparkercunningham.com/works/evening-clouds",
+   "year": "30 July 2026",
+   "medium": "Watercolor",
+   "thumb": "https://media.kyleparkercunningham.com/oeuvre/e2698d89-96fb-4dd7-af9d-fe8a30b60282/61c7dee6-3c78-4b18-9f8c-d5e05d0f36c7-thumb.jpg"
+  }
+ ]
+}
