@@ -12,13 +12,16 @@ site's repo is public.
 """
 import json, re, sqlite3, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import hold
 HERE = Path(__file__).resolve().parent
 DB = HERE.parents[2] / "lab/concordance/concordance.sqlite"
 RULES = {"brain.doc-unpublished": "Writing, unpublished until now", "brain.note-public": "Writing, unpublished until now",
          "brain.own-public": "Typed, in conversation", "brain.doc-published": "Published writing",
          "brain.interview-answer": "Interview, spoken"}
-# A paragraph naming a private person, or about money or health, is dropped and counted.
-HOLD = re.compile(r"\b(Jeannie|Jeanie|Charley|Charlie|Olin|Sara|Alexander|Andrew|Ashe|Becca|Chantal|Cravenock|David|Donna|Elena|Ezzra|Hannah|Hooley|Josh|Katie|Larry|Pogreba|Marianne|Naomi|Reed|Rishe|Rob|Sam|Stroup|Tremayne|Wendy|Max|Madison|Shepard|Austin|Potter|Candelaria)\b|geronimo|flying cripple|\$\s?\d|\bdonat|\braffle|\bdebt|\bdiagnos|\bsurgery|\bhospital", re.I)
+# A paragraph naming a private person, or about money or health, is dropped
+# and counted. The list is outside the repo (scripts/hold.py).
+HOLD = hold.rx("writings")
 
 def main():
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)

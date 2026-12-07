@@ -4,8 +4,10 @@
 Run by hand on the Mac, never in the build. It reads lab/concordance's index
 as a finder only (the site must not depend on it: concordance
 ARCHITECTURE.md), and the file it writes is the site's own committed copy.
-Each line cites the original store (a brain path, a daybook capture, a work),
-its date and whether it was written, typed or spoken.
+Each line carries its date, its kind and whether it was written, typed or
+spoken. Where exactly it comes from (a brain path, a daybook capture, a work)
+is written to world/out/cache/said-sources.json, which stays on the Mac: the
+repository is public and those paths name unpublished documents.
 
 Which rules may show is decided here, on Kyle's words of 2026-12-07: "use
 paint talks quotations", "be liberal with what you use - i'll turn you back
@@ -16,6 +18,7 @@ Claude and anything he took down stay out. HELD lists what never goes out.
 """
 import json, re, sqlite3, sys, hashlib
 from pathlib import Path
+import hold
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = sys.argv[1] if len(sys.argv) > 1 else str(ROOT.parent.parent / "lab/concordance/concordance.sqlite")
@@ -41,15 +44,9 @@ SHOW = {
     "daybook.paint-talk-series": "Paint talk",
     "daybook.to-camera": "Said to camera",
 }
-# Never out, whatever the rule (machinery memory and PLAN.md § what stays out),
-# plus people: a line that names or addresses someone waits for a later pass.
-HELD = re.compile(
-    r"@\w|geronimo|flying cripple|\bolin\b|sara walker|jeannie|charley|\bjo\b|"
-    r"\b(mom|dad|mother|father|nana|wife|sister)\b|\bbrother\b(?! printer)|"
-    r"cancer|diagnos|surgery|hospital|medic|doctor|therap|depress|"
-    r"\$\d|dollars|\brent\b|\bdebt|\bbank\b|salary|\bincome|\bstripe\b|paypal|venmo|http",
-    re.I,
-)
+# Never out, whatever the rule, plus people: a line that names or addresses
+# someone waits for a later pass. The list itself is outside the repo (hold.py).
+HELD = hold.rx("lines")
 
 def main():
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
@@ -57,7 +54,7 @@ def main():
         "SELECT text, grade, theme, source, store, ref, locator, title, said_on, mode, visibility_rule "
         "FROM stickful_text WHERE status='kept'"
     ).fetchall()
-    out, held, skipped, seen = [], 0, {}, set()
+    out, held, skipped, seen, sources = [], 0, {}, set(), {}
     for text, grade, theme, source, store, ref, locator, title, said_on, mode, rule in rows:
         if rule not in SHOW:
             skipped[rule] = skipped.get(rule, 0) + 1
@@ -81,9 +78,13 @@ def main():
             "grade": grade or 1,
             "first_shown_here": rule in ("brain.note-public", "brain.doc-unpublished",
                                          "daybook.paint-talk", "daybook.paint-talk-series", "daybook.to-camera"),
-            "source": {"store": store, "ref": ref, "at": locator, "title": title or ""},
         })
+        sources[out[-1]["id"]] = {"store": store, "ref": ref, "at": locator, "title": title or ""}
     out.sort(key=lambda q: (q["date"] or "0000", q["id"]))
+    # where each line comes from: kept on the Mac only (world/out is not committed)
+    priv = ROOT / "world/out/cache/said-sources.json"
+    priv.parent.mkdir(parents=True, exist_ok=True)
+    priv.write_text(json.dumps(sources, ensure_ascii=False, indent=1))
     (ROOT / "data/said.json").write_text(json.dumps({"count": len(out), "lines": out}, ensure_ascii=False, indent=1) + "\n")
     # The slim copy pages fetch: [id, text, date, kind, mode, theme, grade].
     slim = [[q["id"], q["text"], q["date"], q["kind"], q["mode"], q["theme"], q["grade"]] for q in out]

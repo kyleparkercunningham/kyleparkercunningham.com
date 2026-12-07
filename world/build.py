@@ -17,6 +17,8 @@ the tape) and is deployed only to the key-gated preview.
 import json, re, sys, urllib.request, datetime, hashlib
 from pathlib import Path
 import talks as talks_reader
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import hold
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -26,8 +28,9 @@ UA = {"User-Agent": "kpc-site-build"}
 YT_CHANNEL = "https://www.youtube.com/@kyleparkercunningham"
 
 # A paragraph that names a private person is held, counted, and never written.
-PEOPLE = re.compile(r"\b(Jeannie|Genie|Jeanie|Charlie|Charley|Joe|Thomas|Leidig|Olin|Sara)\b")
-NEVER = re.compile(r"geronimo|flying cripple", re.I)
+# The lists are outside the repo (scripts/hold.py).
+PEOPLE = hold.rx("talk_people", 0)
+NEVER = hold.rx("never")
 
 # Theme -> the words that put a passage on it. The themes are the ones his
 # short lines were sorted into; the words are plain and may be added to.
@@ -151,12 +154,14 @@ def main():
 
     # his lines
     said = json.loads((ROOT / "data/said.json").read_text())["lines"]
+    sp = OUT / "cache/said-sources.json"
+    said_src = json.loads(sp.read_text()) if sp.exists() else {}
     lines = []
     for q in said:
         l = {k: q[k] for k in ("id", "text", "date", "kind", "mode", "theme", "grade")}
         l["themes"] = sorted(set(([q["theme"]] if q["theme"] in THEMES else []) + themes_of(q["text"])))
         l["works"] = []
-        src = q["source"]
+        src = said_src.get(q["id"], {"store": "", "ref": "", "title": ""})
         w = None
         if src["store"] == "oeuvre":
             w = by_id.get(src["ref"].split("/")[-1])
