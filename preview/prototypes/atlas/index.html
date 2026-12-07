@@ -90,7 +90,7 @@
   function note(html){ return '<aside class="claude-note"><span class="by">Claude’s note</span><p>'+html+'</p></aside>'; }
   function shuffle(a,seed){ a=a.slice(); var s=seed||1; for(var i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; var j=Math.floor(s/233280*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 
-  function workItem(w){ return '<a class="it work-it" href="#/work/'+esc(w.slug)+'">'+img(w)+'<div class="cap fact"><i>'+esc(w.title)+'</i><br>'+esc([w.year,w.medium].filter(Boolean).join(" · "))+(w.talks.length?' · he talks about it':'')+'</div></a>'; }
+  function workItem(w){ return '<a class="it work-it" href="#/work/'+esc(w.slug)+'">'+img(w)+'<div class="cap fact"><i>'+esc(w.title)+'</i><br>'+esc([w.year,w.medium].filter(Boolean).join(" · "))+(w.talks.length?' · a talk':'')+'</div></a>'; }
   function lineItem(l){ var to=l.works.length?'#/work/'+l.works[0]:'#/line/'+l.id; return '<a class="it line g'+l.grade+'" href="'+to+'"><blockquote>'+esc(l.text)+'</blockquote><div class="cap fact">'+esc(l.kind)+' · '+when(l.date)+' · '+l.mode+'</div></a>'; }
   function passItem(t,i){ var p=t.paras[i]; return '<a class="it pass" href="#/talk/'+esc(t.id)+'"><blockquote>'+esc(p.text)+'</blockquote><div class="cap fact">Paint talk, '+esc(t.name)+' · '+when(t.date)+' · spoken, transcribed</div></a>'; }
 
@@ -117,7 +117,7 @@
     var arr=W.talks.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,8).map(function(t){
       var ws=t.works.map(function(s){var w=workBy[s];return '<a href="#/work/'+s+'">'+esc(w.title)+'</a>'}).join(", ");
       var th=t.themes.map(function(k){return '<a href="#/on/'+k+'">'+k+'</a>'}).join(" · ");
-      return '<div class="arr"><span class="when">'+when(t.date)+'</span><div><a class="what" href="#/talk/'+esc(t.id)+'">'+esc(t.name)+'</a><div class="landed">paint talk · '+t.words+' words · landed on '+(ws?ws+" and ":"")+th+'</div></div></div>';
+      return '<div class="arr"><span class="when">'+when(t.date)+'</span><div><a class="what" href="#/talk/'+esc(t.id)+'">'+esc(t.name)+'</a><div class="landed">paint talk · '+t.words+' words · landed on '+(ws?ws+" (proposed) and ":"")+th+'</div></div></div>';
     }).join("");
     var c=W.counts;
     app.innerHTML='<h1>Atlas</h1><p class="fact sub">'+c.works+' works · '+c.lines+' lines · '+c.talks+' paint talks, '+c.talk_words.toLocaleString()+' words · '+c.films+' newest films</p>'+
@@ -169,6 +169,7 @@
       (w.text?'<p class="his">'+esc(w.text)+'</p>':'')+
       ls.filter(function(l){return !w.text||w.text.indexOf(l.text)<0}).map(function(l){return '<div class="it line g'+l.grade+'"><blockquote>'+esc(l.text)+'</blockquote><div class="cap fact">'+esc(l.kind)+' · '+when(l.date)+'</div></div>'}).join("")+
       ts.map(function(t){return talkBlock(t,ts.length===1)}).join("")+
+      (ts.length?note("That this talk is about this work is the footage log’s reading, not yet Kyle’s say."):'')+
       (w.themes.length?'<div class="sect"><span class="label">It stands on</span></div><div class="chips">'+w.themes.map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>':'')+
       (!w.text&&!ls.length&&!ts.length?note("Kyle has not yet said anything about this one that I hold. When he talks about it, it will be here."):'')+
       '</div></div>';

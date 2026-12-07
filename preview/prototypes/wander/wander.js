@@ -189,7 +189,7 @@
       var w = m.work, noun = workNoun(w);
       (w.talks || []).forEach(function (tid) {
         var t = ix.talk[tid]; if (!t) return;
-        add("talk", "he talks about this " + noun, ["t:" + tid + "." + paraAbout(t, w)], { fixed: true });
+        add("talk", "a talk that may be about this " + noun, ["t:" + tid + "." + paraAbout(t, w)], { fixed: true });
       });
       if (w.lines && w.lines.length) add("words", "his words on it", w.lines.map(function (id) { return "l:" + id; }), { fixed: true });
       themeGroups(w.themes || []);

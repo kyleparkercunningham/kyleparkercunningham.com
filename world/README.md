@@ -20,7 +20,8 @@ world = {
   lines:   [ { id, text, date "YYYY-MM-DD"|"YYYY"|"", kind ("Instagram",
                "Paint talk", "On a work", …), mode ("written"|"typed"|"spoken"),
                theme, grade 1..3 (3 best), themes [..], works [slugs] } ],
-  talks:   [ { id, name, date, place, works [slugs], themes [..], words,
+  talks:   [ { id, name, date, place, works [slugs] (daybook's proposal, see
+               works_confirmed), works_confirmed false, works_undecided n, themes [..], words,
                heard false, paras [ { t seconds, text, themes [..] } ] } ],
   films:   [ { id, title, date, url (YouTube), thumb, about } ],   // newest 15
   writings:[ { id, title, date, kind, mode, words, themes [..],     // added 12-07; may be []
@@ -34,6 +35,14 @@ world = {
 Whose words: `lines[].text`, `talks[].paras[].text`, `writings[].paras[].text` and `works[].text` are
 Kyle's, verbatim (talks are whisper transcripts nobody has checked by ear).
 Titles, media, dates and counts are facts. Nothing else in the file is prose.
+
+## What is automatic and what is not
+
+A talk reaches the world once it is in daybook's `library/talks/talks.json`,
+which a session writes when it splits a shoot into talks. From there on
+nothing is placed by hand. The link from a talk to a work is daybook's
+proposal until Kyle marks it; a talk with several candidates is linked to
+none.
 
 ## What is held
 

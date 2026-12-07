@@ -22,6 +22,7 @@ RULES = {"brain.doc-unpublished": "Writing, unpublished until now", "brain.note-
 # A paragraph naming a private person, or about money or health, is dropped
 # and counted. The list is outside the repo (scripts/hold.py).
 HOLD = hold.rx("writings")
+QUOTED = re.compile(r"^\**\s*[“\"].*[”\"]\s*\**$", re.S)
 
 def main():
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
@@ -33,11 +34,13 @@ def main():
         m = re.match(r"chars:(\d+)", loc or "")
         d = docs.setdefault(ref, {"ref": ref, "title": title or "", "date": (said_on or "")[:10], "mode": mode, "kind": RULES[rule], "p": []})
         d["p"].append((int(m.group(1)) if m else 0, text.strip()))
-    out, held = [], 0
+    out, held, quoted = [], 0, 0
     for d in docs.values():
         paras = []
         for _, t in sorted(d["p"]):
             if HOLD.search(t): held += 1; continue
+            # a paragraph that is one quotation, start to end, is someone else's sentence
+            if QUOTED.match(t.strip()): quoted += 1; continue
             paras.append(t)
         words = sum(len(p.split()) for p in paras)
         if words < 120: continue
@@ -47,7 +50,7 @@ def main():
     out.sort(key=lambda d: d["date"] or "0")
     p = HERE / "out/cache/writings.json"; p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    print(f"writings: {len(out)} pieces, {sum(d['words'] for d in out)} words, {held} paragraphs held")
+    print(f"writings: {len(out)} pieces, {sum(d['words'] for d in out)} words, {held} paragraphs held, {quoted} dropped as quotations of others")
     for d in out: print(f"  {d['date'] or '----':10s} {d['words']:5d}  {d['title'][:70]}")
 
 if __name__ == "__main__":

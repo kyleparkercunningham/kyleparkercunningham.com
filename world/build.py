@@ -181,10 +181,15 @@ def main():
                 held += 1; continue
             paras.append({"t": p["t"], "text": p["text"], "themes": themes_of(p["text"])})
         if not paras: continue
-        on = [s for s in t["candidates"] if s in by_slug]            # only works that are public
+        # daybook's candidates are proposals "for Kyle to choose"; he has marked none
+        # yet. A talk with exactly one public candidate is linked, and says so;
+        # one with several is left on its themes only until he picks.
+        pub = [s for s in t["candidates"] if s in by_slug]
+        on = pub if len(pub) == 1 else []
         rec = {"id": t["id"], "name": t["name"], "date": t["date"], "place": t["place"], "works": on,
                "themes": sorted({x for p in paras for x in p["themes"]}), "paras": paras,
-               "words": sum(len(p["text"].split()) for p in paras), "heard": False}
+               "words": sum(len(p["text"].split()) for p in paras), "heard": False,
+               "works_confirmed": False, "works_undecided": len(pub) if len(pub) > 1 else 0}
         for s in on: by_slug[s]["talks"].append(t["id"])
         talks.append(rec)
 
