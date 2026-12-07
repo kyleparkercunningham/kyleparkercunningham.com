@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Kyle Parker Cunningham</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="wander.css">
+</head>
+<body>
+<header class="top">
+  <a class="name label" href="./">Kyle Parker Cunningham</a>
+</header>
+
+<main id="stage" aria-live="polite"></main>
+
+<div class="controls" role="toolbar" aria-label="Path">
+  <button id="back" type="button" aria-label="Back along your path" disabled>&larr;</button>
+  <button id="pathbtn" type="button" aria-expanded="false" aria-controls="drawer">your path <span id="count"></span></button>
+  <button id="fwd" type="button" aria-label="Forward">&rarr;</button>
+</div>
+
+<aside id="drawer" hidden aria-label="Your path">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span class="label">Your path</span>
+      <button id="close" type="button">close</button>
+    </div>
+    <div id="trail" class="trail"></div>
+    <div class="sheet-body">
+      <div>
+        <p class="label sub">Noticed</p>
+        <div id="noticed" class="noticed"></div>
+      </div>
+      <div class="switches">
+        <button id="adapt" type="button" role="switch" aria-checked="true">adapt: <span class="state">on</span></button>
+        <button id="forget" type="button">forget me</button>
+      </div>
+      <div class="claude-note">
+        <span class="by">Claude's note</span>
+        <p>This page keeps a small record, in this browser only, of what you stay with and which threads you take, and leans the threads it offers toward it. Nothing is sent anywhere. With adapt off, every thread is drawn evenly.</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script src="wander.js"></script>
+<script src="../shared/bar.js" defer></script>
+</body>
+</html>

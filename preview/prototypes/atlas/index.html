@@ -81,7 +81,7 @@
 <script>
 (function(){
   var W, app=document.getElementById("app"), crumb=document.getElementById("crumb");
-  var workBy={}, lineBy={}, talkBy={};
+  var workBy={}, lineBy={}, talkBy={}, writBy={};
   var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function when(d){ if(!d) return "undated"; var p=d.split("-"); return p.length<3?p[0]:(+p[2])+" "+M[+p[1]-1]+" "+p[0]; }
@@ -93,6 +93,17 @@
   function workItem(w){ return '<a class="it work-it" href="#/work/'+esc(w.slug)+'">'+img(w)+'<div class="cap fact"><i>'+esc(w.title)+'</i><br>'+esc([w.year,w.medium].filter(Boolean).join(" · "))+(w.talks.length?' · he talks about it':'')+'</div></a>'; }
   function lineItem(l){ var to=l.works.length?'#/work/'+l.works[0]:'#/line/'+l.id; return '<a class="it line g'+l.grade+'" href="'+to+'"><blockquote>'+esc(l.text)+'</blockquote><div class="cap fact">'+esc(l.kind)+' · '+when(l.date)+' · '+l.mode+'</div></a>'; }
   function passItem(t,i){ var p=t.paras[i]; return '<a class="it pass" href="#/talk/'+esc(t.id)+'"><blockquote>'+esc(p.text)+'</blockquote><div class="cap fact">Paint talk, '+esc(t.name)+' · '+when(t.date)+' · spoken, transcribed</div></a>'; }
+
+  function writItem(d,i){ var p=d.paras[i]; return '<a class="it pass" href="#/writing/'+esc(d.id)+'"><blockquote>'+esc(p.text)+'</blockquote><div class="cap fact">'+esc(d.title)+' · '+when(d.date)+' · '+esc(d.kind.toLowerCase())+'</div></a>'; }
+
+  function writing(id){
+    var d=writBy[id]; if(!d){ home(); return; }
+    crumb.innerHTML='<a href="#/">Atlas</a> / writing';
+    app.innerHTML='<h1 class="title">'+esc(d.title)+'</h1><section class="talk"><p class="fact">'+[esc(d.kind),when(d.date),d.words+' words'].join(' · ')+'</p>'+
+      d.paras.map(function(p){return '<p class="t" style="white-space:pre-line">'+esc(p.text)+'</p>'}).join("")+'</section>'+
+      '<div class="sect"><span class="label">It landed on</span></div><div class="chips">'+d.themes.map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>'+
+      note("Kyle wrote or said this; it is here as he left it, spelling and all. The title above is a plain label and may be mine. Paragraphs that name other people, or touch money or health, are left out, so it may read with gaps.");
+  }
 
   function home(){
     crumb.textContent="Atlas · built "+when(W.built.slice(0,10));
@@ -112,6 +123,8 @@
     app.innerHTML='<h1>Atlas</h1><p class="fact sub">'+c.works+' works · '+c.lines+' lines · '+c.talks+' paint talks, '+c.talk_words.toLocaleString()+' words · '+c.films+' newest films</p>'+
       '<div class="field">'+field+'</div>'+
       '<div class="sect"><span class="label">Just arrived, and where it landed</span><span class="fact">no one placed these</span></div>'+arr+
+      '<div class="sect"><span class="label">Writing and interviews</span><span class="fact">'+(c.writings||0)+' pieces · '+(c.writing_words||0).toLocaleString()+' words</span></div>'+
+      (W.writings||[]).slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(d){return '<div class="arr"><span class="when">'+when(d.date)+'</span><div><a class="what" href="#/writing/'+esc(d.id)+'">'+esc(d.title)+'</a><div class="landed">'+esc(d.kind.toLowerCase())+' · '+d.words+' words</div></div></div>'}).join("")+
       '<div class="sect"><span class="label">Newest films</span><span class="fact"><a href="https://www.youtube.com/@kyleparkercunningham">the channel</a></span></div>'+
       '<div class="mix">'+W.films.slice(0,6).map(function(f){return '<a class="it" href="'+esc(f.url)+'"><img loading="lazy" src="'+esc(f.thumb)+'" alt="" style="aspect-ratio:4/3;object-fit:cover;background:#ece7dc"><div class="cap fact"><i>'+esc(f.title)+'</i><br>'+when(f.date)+'</div></a>'}).join("")+'</div>'+
       note("Each word above is a place. Its size is how much of Kyle is on it: his lines, passages of his paint talks, and works. When he records a new talk, the next build reads the transcript and it appears on its works and on every word it touches. The words themselves and the rules that sort things onto them are mine and crude, and his to change.");
@@ -124,6 +137,7 @@
     t.works.forEach(function(s){ items.push({k:"w",h:workItem(workBy[s])}); });
     t.lines.forEach(function(id){ var l=lineBy[id]; items.push({k:"l",g:l.grade,h:lineItem(l)}); });
     t.talks.forEach(function(p){ items.push({k:"p",h:passItem(talkBy[p[0]],p[1])}); });
+    (t.writings||[]).forEach(function(p){ var d=writBy[p[0]]; if(d&&d.paras[p[1]].text.length<900) items.push({k:"p",h:writItem(d,p[1])}); });
     // interleave so a page is never a wall of one kind
     var by={w:[],l:[],p:[]}; items.forEach(function(i){by[i.k].push(i)});
     by.l.sort(function(a,b){return b.g-a.g}); by.w=shuffle(by.w,k.length*13); by.p=shuffle(by.p,k.length*5);
@@ -183,11 +197,12 @@
     else if(p[0]==="work") work(decodeURIComponent(p[1]||""));
     else if(p[0]==="talk") talk(decodeURIComponent(p[1]||""));
     else if(p[0]==="line") line(p[1]);
+    else if(p[0]==="writing") writing(decodeURIComponent(p[1]||""));
     else home();
     window.scrollTo(0,0);
   }
   fetch("../world.json").then(function(r){return r.json()}).then(function(d){
-    W=d; d.works.forEach(function(w){workBy[w.slug]=w}); d.lines.forEach(function(l){lineBy[l.id]=l}); d.talks.forEach(function(t){talkBy[t.id]=t});
+    W=d; d.works.forEach(function(w){workBy[w.slug]=w}); d.lines.forEach(function(l){lineBy[l.id]=l}); d.talks.forEach(function(t){talkBy[t.id]=t}); (d.writings||[]).forEach(function(x){writBy[x.id]=x});
     window.addEventListener("hashchange",route); route();
   }).catch(function(e){ app.innerHTML='<p class="fact" style="margin-top:3rem">The world file did not load.</p>'; });
 })();

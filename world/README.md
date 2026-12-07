@@ -23,12 +23,15 @@ world = {
   talks:   [ { id, name, date, place, works [slugs], themes [..], words,
                heard false, paras [ { t seconds, text, themes [..] } ] } ],
   films:   [ { id, title, date, url (YouTube), thumb, about } ],   // newest 15
-  themes:  { <theme>: { lines [ids], talks [[talk id, paragraph index]], works [slugs] } },
+  writings:[ { id, title, date, kind, mode, words, themes [..],     // added 12-07; may be []
+               paras [ { text, themes [..] } ] } ],
+  themes:  { <theme>: { lines [ids], talks [[talk id, paragraph index]], works [slugs],
+                        writings [[writing id, paragraph index]] } },
   arrivals:[ { kind "talk"|"film"|"work"|"line", id, date, title } ]  // newest 60
 }
 ```
 
-Whose words: `lines[].text`, `talks[].paras[].text` and `works[].text` are
+Whose words: `lines[].text`, `talks[].paras[].text`, `writings[].paras[].text` and `works[].text` are
 Kyle's, verbatim (talks are whisper transcripts nobody has checked by ear).
 Titles, media, dates and counts are facts. Nothing else in the file is prose.
 
@@ -37,3 +40,7 @@ Titles, media, dates and counts are facts. Nothing else in the file is prose.
 Paragraphs of a talk that name a private person are dropped and counted
 (`counts.held_paragraphs`). Works and passages on the never list are dropped.
 Only public works are in the file.
+
+`writings` comes from `world/writings_export.py`, run by hand (it uses the
+words index as a finder, as `scripts/said_export.py` does). Paragraphs that
+name private people, or touch money or health, are dropped there.

@@ -53,6 +53,24 @@ THEMES = {
     "climate": r"\bclimate|\bdrought|\bflood",
     "mind": r"\bmind\b|\bbrain\b|\bthink(ing)?\b|\bidea",
 }
+# Business notices and appeals are his but are not him talking about the work.
+WRITING_SKIP = {"art-teaching-2021", "technical-notes-evolution-2023", "three-blue-corn-raffle"}
+# A document's file name is not a title. These are plain labels of fact
+# (the 2023 one is the document's own heading); Kyle's to change.
+WRITING_TITLE = {
+    "draft-started-may-1-by-kyle-2019": "A draft started on the first of May",
+    "kyle-on-why-t-or-c-2019": "Why Truth or Consequences",
+    "torc-film-kickstarter-2019": "Text for a film about the cranes",
+    "sundance-interview-draft-2019": "Answers for an interview, a draft",
+    "migrations-book-2020": "Migrations",
+    "untitled-document": "Advice to my twenty year old self",
+    "swc-final-2022": "A statement, 2022",
+    "swc-radical-futures-animistic-futurism-2024": "Animistic futurism",
+    "kpc-interview-transcript-2026-06-13": "An interview, 13 June 2026",
+    "cyclic-repetition-1-raw-transcript": "On Cyclic Repetition, spoken",
+    "kpc-conversation-2026-09-27-ai-style-and-the-life": "AI, style, and the life as the work",
+}
+
 THEME_RX = {k: re.compile(v, re.I) for k, v in THEMES.items()}
 
 def get(url):
@@ -165,7 +183,17 @@ def main():
         for s in on: by_slug[s]["talks"].append(t["id"])
         talks.append(rec)
 
-    films = cached("films.json", fetch_films, offline) if True else []
+    films = cached("films.json", fetch_films, offline)
+
+    # his longer writing and interview answers, if the hand-run export is here
+    writings = []
+    wp = OUT / "cache/writings.json"
+    if wp.exists():
+        for d in json.loads(wp.read_text()):
+            if d["id"] in WRITING_SKIP: continue
+            paras = [{"text": t, "themes": themes_of(t)} for t in d["paras"]]
+            writings.append({"id": d["id"], "title": WRITING_TITLE.get(d["id"], d["title"]), "date": d["date"], "kind": d["kind"],
+                             "mode": d["mode"], "words": d["words"], "themes": sorted({x for p in paras for x in p["themes"]}), "paras": paras})
 
     # the themes, as places everything lands
     themes = {}
@@ -174,11 +202,13 @@ def main():
             "lines": [l["id"] for l in lines if k in l["themes"]],
             "talks": [[t["id"], i] for t in talks for i, p in enumerate(t["paras"]) if k in p["themes"]],
             "works": [w["slug"] for w in works if k in w["themes"]],
+            "writings": [[d["id"], i] for d in writings for i, p in enumerate(d["paras"]) if k in p["themes"]],
         }
 
     # the newest things, so a page can show what just arrived without knowing why
     arrivals = sorted(
         [{"kind": "talk", "id": t["id"], "date": t["date"], "title": t["name"]} for t in talks] +
+        [{"kind": "writing", "id": d["id"], "date": d["date"], "title": d["title"]} for d in writings if len(d["date"]) == 10] +
         [{"kind": "film", "id": f["id"], "date": f["date"], "title": f["title"]} for f in films] +
         [{"kind": "work", "id": w["slug"], "date": w["date"], "title": w["title"]} for w in works if w["date"]] +
         [{"kind": "line", "id": l["id"], "date": l["date"], "title": l["text"][:80]} for l in lines if len(l["date"]) == 10],
@@ -187,12 +217,13 @@ def main():
     world = {
         "built": datetime.datetime.now().astimezone().isoformat(timespec="minutes"),
         "counts": {"works": len(works), "lines": len(lines), "talks": len(talks), "films": len(films),
-                   "talk_words": sum(t["words"] for t in talks), "held_paragraphs": held},
-        "works": works, "lines": lines, "talks": talks, "films": films, "themes": themes, "arrivals": arrivals,
+                   "talk_words": sum(t["words"] for t in talks), "held_paragraphs": held,
+                   "writings": len(writings), "writing_words": sum(d["words"] for d in writings)},
+        "works": works, "lines": lines, "talks": talks, "films": films, "writings": writings, "themes": themes, "arrivals": arrivals,
     }
     (OUT / "world.json").write_text(json.dumps(world, ensure_ascii=False, separators=(",", ":")))
     c = world["counts"]
-    print(f"world: {c['works']} works, {c['lines']} lines, {c['talks']} talks ({c['talk_words']} words, {held} paragraphs held), {c['films']} films; "
+    print(f"world: {c['works']} works, {c['lines']} lines, {c['talks']} talks ({c['talk_words']} words, {held} paragraphs held), {c['films']} films, {c['writings']} writings ({c['writing_words']} words); "
           f"{(OUT / 'world.json').stat().st_size // 1024} KB")
     print("  works with a talk:", sum(1 for w in works if w["talks"]), "· works with his lines:", sum(1 for w in works if w["lines"]),
           "· works with his text:", sum(1 for w in works if w["text"]))
