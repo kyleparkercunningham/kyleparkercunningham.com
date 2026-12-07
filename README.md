@@ -49,17 +49,20 @@ built, deployed and cut over is `docs/hosting.md`.
 
 | Path | What |
 |---|---|
-| `content/editions/` | The front page. One folder per season or project edition; the one with `status = "live"` is the homepage. `docs/editions.md` and `scripts/edition.sh` |
+| `templates/index.html` | The front page since 2026-12-07: one of Kyle's lines, changing, then the doors. Three voices in three faces: his words in the serif, facts in sans and mono, Claude's notes in the `.claude-note` column |
+| `content/editions/` | The front pages of past seasons (the edition-led homepage is kept as `templates/index-edition.html`). `docs/editions.md` and `scripts/edition.sh` |
 | `content/oeuvre/<discipline>/<year>/<work>/` | One work per folder, with its photographs. Year folders only group; they do not render |
 | `content/projects/` | Projects that group works across years |
 | `content/cinema/` | One page per film. Players load only when a visitor presses play (`static/film.js`) |
 | `content/log/` | Dated posts |
 | `data/archive.json` | What the archive holds today: the count and the newest works the front page and footers show. Written by `scripts/archive_now.py` on every build |
+| `data/said.json`, `static/said.json` | Kyle's short lines, word for word, each with its source, date and mode: the front page's changing line, the doors' lines and `/said/`. Written by hand with `scripts/said_export.py`, which reads `lab/concordance` as a finder and decides which sources may show; the build never needs it |
+| `data/doors.toml` | The front page's ways in. Each names a theme, and shows one of his lines on it |
 | `data/elsewhere.toml` | The other places the work lives (the 1000, YouTube, Talking to Myself, code poem, the shop, Instagram). The front page's "Now" list reads it; add a place once, here |
 | `content/about/`, `bio/`, `artist-statement/` and siblings | About pages |
 | `templates/` | Tera templates. `base.html` sets descriptions and schema.org structured data |
 | `sass/style.scss` | The stylesheet |
-| `static/fonts/` | Self-hosted Literata, IBM Plex Sans and Inconsolata; no page loads anything from a third party until a film is played |
+| `static/fonts/` | Self-hosted Centurion (the `text` profile from `lab/coelacanth/web`), IBM Plex Sans and Inconsolata, with Literata as the fallback; no page loads anything from a third party until a film is played |
 | `static/robots.txt`, `static/llms.txt` | Every crawler is welcome, including AI training |
 | `docs/` | How the site works (`architecture.md`, `content-guide.md`, `editions.md`, `decisions.md`); `docs/archive/` is closed |
 | `mockups/` | Design sketches. Not deployed |
