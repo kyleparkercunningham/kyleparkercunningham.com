@@ -1,0 +1,13 @@
+/* Shared by the five landing sketches. One screen each; the hook first. */
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100svh}
+.who{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:1rem clamp(1rem,4vw,2.4rem) .6rem}
+.who a{text-decoration:none}
+.stage{flex:1;display:grid;align-content:safe center;padding:0 clamp(1rem,4vw,2.4rem) 1.5rem;min-height:0}
+.btn{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;background:none;border:1px solid var(--ink);padding:.55rem 1rem;cursor:pointer;text-decoration:none;display:inline-block;color:var(--ink)}
+.btn:hover,.btn.hot{background:var(--ink);color:var(--paper)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
+blockquote{margin:0;font-family:var(--serif)}
+.fade{transition:opacity .45s ease}.out{opacity:0}
+@media (prefers-reduced-motion: reduce){.fade{transition:none}}
+[hidden]{display:none!important}

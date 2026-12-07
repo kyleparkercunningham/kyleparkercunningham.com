@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="land.css"><title>Which one · Kyle Parker Cunningham</title>
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.pair button{all:unset;cursor:pointer;padding:clamp(1.2rem,4vw,3rem);min-height:38vh;display:grid;align-content:center}
+.pair button+button{border-left:1px solid var(--ink)}
+.pair button:hover{background:var(--paper-2)}
+.pair blockquote{font-size:clamp(1.5rem,3.6vw,3rem);line-height:1.1;text-wrap:balance}
+@media(max-width:640px){.pair{grid-template-columns:1fr}.pair button{min-height:28vh}.pair button+button{border-left:0;border-top:1px solid var(--ink)}}
+.dots{display:flex;gap:.4rem;margin:1rem 0}.dots i{width:.5rem;height:.5rem;border:1px solid var(--ink);border-radius:50%}.dots i.on{background:var(--hot);border-color:var(--hot)}
+.end blockquote{font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.2;margin:0 0 .9rem}
+</style></head><body><header class="who"><a class="label" href="./">Kyle Parker Cunningham</a><span class="fact" id="tag"></span></header>
+<main class="stage"><div id="app" class="fade"></div></main>
+<script src="land.js"></script><script>
+Land.load(function(W){
+  document.getElementById("tag").textContent="Which one";
+  var app=document.getElementById("app"), ROUNDS=5, round=0, tally={}, chosen=[];
+  var pool=W.lines.filter(function(l){return l.grade===3&&l.text.length<=130&&l.themes.length});
+  function two(){ var a=Land.pick(pool), b, n=0; do{ b=Land.pick(pool); n++; }while((b===a||b.themes[0]===a.themes[0])&&n<40); return [a,b]; }
+  function swap(html){ if(Land.still){app.innerHTML=html;return;} app.classList.add("out"); setTimeout(function(){app.innerHTML=html;app.classList.remove("out")},450); }
+  function ask(){
+    var p=two(); window._p=p;
+    swap('<p class="label">Which one?</p><div class="dots">'+Array.apply(null,Array(ROUNDS)).map(function(_,i){return '<i class="'+(i<round?"on":"")+'"></i>'}).join("")+'</div>'+
+      '<div class="pair">'+p.map(function(l,i){return '<button data-i="'+i+'"><blockquote>'+Land.esc(l.text)+'</blockquote></button>'}).join("")+'</div>');
+  }
+  function end(){
+    var top=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]});
+    swap('<div class="end"><p class="label">You chose</p><div style="margin:1rem 0 1.6rem">'+chosen.map(function(l){return '<blockquote>'+Land.esc(l.text)+'</blockquote>'}).join("")+'</div>'+
+      '<p class="fact">'+top.slice(0,4).map(function(k){return k+" "+tally[k]}).join(" · ")+'</p>'+
+      '<div class="row"><a class="btn hot" href="../atlas/#/on/'+top[0]+'">Go to '+top[0]+'</a><a class="btn" href="../wander/#l='+chosen[chosen.length-1].id+'">Wander from your last one</a><button class="btn" id="again">Again</button></div></div>');
+    setTimeout(function(){var a=document.getElementById("again"); if(a) a.onclick=function(){round=0;tally={};chosen=[];ask()}},500);
+  }
+  app.addEventListener("click",function(e){ var b=e.target.closest("button[data-i]"); if(!b) return;
+    var l=window._p[+b.dataset.i]; chosen.push(l); l.themes.forEach(function(k){tally[k]=(tally[k]||0)+1}); round++; (round>=ROUNDS?end:ask)(); });
+  ask();
+});
+</script><script src="../shared/bar.js" defer></script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="land.css"><title>Overheard · Kyle Parker Cunningham</title>
+<style>
+.say{font-size:clamp(1.5rem,3.4vw,2.7rem);line-height:1.22;max-width:26em;min-height:9em}
+.say span{opacity:0;transition:opacity .25s}.say span.on{opacity:1}
+.say .lead{color:var(--muted)}
+.of{display:flex;gap:.8rem;align-items:center;margin-top:1.2rem}.of img{width:3.6rem;height:3.6rem;object-fit:cover}
+@media (prefers-reduced-motion: reduce){.say span{opacity:1;transition:none}}
+</style></head><body><header class="who"><a class="label" href="./">Kyle Parker Cunningham</a><span class="fact" id="tag"></span></header>
+<main class="stage"><div id="app"></div></main>
+<script src="land.js"></script><script>
+Land.load(function(W){
+  document.getElementById("tag").textContent="Overheard";
+  var app=document.getElementById("app"), timer=null;
+  var pool=[]; W.talks.forEach(function(t){ t.paras.forEach(function(p,i){ if(i>0&&p.text.length>180&&p.text.length<620) pool.push([t,i]); }); });
+  function go(){
+    clearInterval(timer);
+    var x=Land.pick(pool), t=x[0], p=t.paras[x[1]], words=p.text.split(/\s+/), w=t.works.length?W.workBy[t.works[0]]:null;
+    app.innerHTML='<p class="label">He is talking</p><blockquote class="say"><span class="lead on">… </span>'+words.map(function(x){return '<span>'+Land.esc(x)+' </span>'}).join("")+'</blockquote>'+
+      '<p class="fact" style="margin-top:1rem">Paint talk, '+Land.esc(t.name)+' · '+Land.when(t.date)+' · spoken, transcribed</p>'+
+      (w?'<a class="of" href="../atlas/#/work/'+w.slug+'" style="text-decoration:none"><img src="'+Land.esc(w.thumb)+'" alt=""><span class="fact">may be about<br><i style="font-family:var(--serif);font-size:1.05rem;color:var(--ink)">'+Land.esc(w.title)+'</i></span></a>':'')+
+      '<div class="row"><a class="btn hot" href="../atlas/#/talk/'+t.id+'">Stay and listen</a><button class="btn" id="next">Walk on</button></div>';
+    document.getElementById("next").onclick=go;
+    var sp=app.querySelectorAll(".say span:not(.lead)"), i=0;
+    if(Land.still){ return; }
+    timer=setInterval(function(){ if(i>=sp.length){clearInterval(timer);return;} sp[i++].classList.add("on"); },210);
+  }
+  go();
+});
+</script><script src="../shared/bar.js" defer></script></body></html>

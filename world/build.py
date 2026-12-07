@@ -117,6 +117,20 @@ def fetch_films():
                       "about": g(r"<media:description>(.*?)</media:description>")[:400]})
     return films
 
+def accent(palette):
+    """The most vivid colour in a work's palette: its dominant colour is often the paper."""
+    best, score = "", -1
+    for c in palette:
+        h = c.get("hex", "")
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", h): continue
+        r, g, b = (int(h[i:i+2], 16) / 255 for i in (1, 3, 5))
+        mx, mn = max(r, g, b), min(r, g, b)
+        l = (mx + mn) / 2
+        sat = 0 if mx == mn else (mx - mn) / (1 - abs(2 * l - 1))
+        sc = sat * (1 - abs(l - 0.5) * 1.2) + 0.15 * c.get("fraction", 0)
+        if sc > score: best, score = h, sc
+    return best
+
 def themes_of(text):
     return [k for k, rx in THEME_RX.items() if rx.search(text)]
 
@@ -145,7 +159,7 @@ def main():
             "kind": (terms.get("category") or [{}])[0].get("slug", ""),
             "series": [x["name"] for x in terms.get("series", [])] + [x["name"] for x in terms.get("collection", [])],
             "thumb": im.get("thumb_url", ""), "img": mid, "w": im.get("width"), "h": im.get("height"),
-            "color": im.get("dominant_color") or "", "alt": im.get("alt") or "",
+            "color": im.get("dominant_color") or "", "accent": accent(im.get("palette") or []), "alt": im.get("alt") or "",
             "text": text, "url": f"{ARCHIVE}/works/{w['slug']}",
             "themes": themes_of(w["title"] + " " + text), "lines": [], "talks": [],
         }

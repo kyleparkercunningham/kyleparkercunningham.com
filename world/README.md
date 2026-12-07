@@ -15,7 +15,7 @@ world = {
   works:   [ { slug, title, year, date "YYYY-MM-DD"|"", medium, dims, kind
                ("painting"|"printmaking"|…|""), series [names], thumb (480w url),
                img (960w url), w, h (pixels of the original), color "#rrggbb"
-               (dominant), alt, text (Kyle's own words on the work, may be ""),
+               (dominant), accent "#rrggbb" (most vivid in its palette; added 12-07), alt, text (Kyle's own words on the work, may be ""),
                url (archive page), themes [..], lines [line ids], talks [talk ids] } ],
   lines:   [ { id, text, date "YYYY-MM-DD"|"YYYY"|"", kind ("Instagram",
                "Paint talk", "On a work", …), mode ("written"|"typed"|"spoken"),

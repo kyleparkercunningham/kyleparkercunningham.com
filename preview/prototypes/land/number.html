@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="land.css"><title>Pick a number · Kyle Parker Cunningham</title>
+<style>
+.ask{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap}
+.ask input{font-family:var(--serif);font-size:clamp(3.4rem,13vw,9rem);line-height:1;width:3.2em;border:0;border-bottom:2px solid var(--ink);background:none;color:var(--ink);padding:0;border-radius:0;-moz-appearance:textfield}
+.ask input::-webkit-outer-spin-button,.ask input::-webkit-inner-spin-button{-webkit-appearance:none}
+.ask input:focus{outline:none;border-color:var(--hot)}
+#out{margin-top:1.6rem;min-height:40vh}
+#out blockquote{font-size:clamp(1.6rem,4vw,3.2rem);line-height:1.12;max-width:22em;text-wrap:balance}
+#out blockquote.long{font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.4}
+#out img{max-height:46svh;width:auto}
+#out i{font-family:var(--serif);font-size:1.5rem}
+</style></head><body><header class="who"><a class="label" href="./">Kyle Parker Cunningham</a><span class="fact" id="tag"></span></header>
+<main class="stage"><div>
+  <p class="label">Pick a number</p>
+  <div class="ask"><input id="n" type="number" inputmode="numeric" min="1" aria-label="A number"><span class="fact" id="of"></span></div>
+  <div id="out" class="fade"></div>
+</div></main>
+<script src="land.js"></script><script>
+Land.load(function(W){
+  document.getElementById("tag").textContent="Pick a number";
+  // everything dated, in the order he made and said it
+  var all=[];
+  W.works.forEach(function(w){ var d=w.date||(w.year?String(w.year):""); if(d) all.push({d:d,k:"w",x:w}); });
+  W.lines.forEach(function(l){ if(l.date) all.push({d:l.date,k:"l",x:l}); });
+  W.talks.forEach(function(t){ all.push({d:t.date,k:"t",x:t}); });
+  all.sort(function(a,b){ var A=(a.d+"-99-99").slice(0,10), B=(b.d+"-99-99").slice(0,10); return A<B?-1:A>B?1:0; });
+  var N=all.length, input=document.getElementById("n"), out=document.getElementById("out");
+  input.max=N; document.getElementById("of").textContent="1 to "+N.toLocaleString()+", in the order he made and said them";
+  function show(n){
+    n=Math.max(1,Math.min(N,n|0)); input.value=n; var e=all[n-1], x=e.x, h, go;
+    if(e.k==="l"){ h='<blockquote>'+Land.esc(x.text)+'</blockquote><p class="fact" style="margin-top:.8rem">'+Land.esc(x.kind)+' · '+Land.when(x.date)+' · '+x.mode+'</p>'; go="../wander/#l="+x.id; }
+    else if(e.k==="w"){ h='<img src="'+Land.esc(x.img)+'" alt="'+Land.esc(x.alt)+'" style="background:'+x.color+'"><p style="margin:.7rem 0 0"><i>'+Land.esc(x.title)+'</i></p><p class="fact">'+Land.esc([Land.when(e.d),x.medium,x.dims].filter(Boolean).join(" · "))+'</p>'; go="../wander/#w="+x.slug; }
+    else { h='<blockquote class="long">'+Land.esc(x.paras[0].text)+'</blockquote><p class="fact" style="margin-top:.8rem">Paint talk, '+Land.esc(x.name)+' · '+Land.when(x.date)+' · spoken, transcribed</p>'; go="../atlas/#/talk/"+x.id; }
+    h+='<div class="row"><button class="btn" data-d="-1">'+(n-1||"")+' ←</button><button class="btn" data-d="1">→ '+(n<N?n+1:"")+'</button><a class="btn hot" href="'+go+'">Go on from here</a></div>';
+    if(Land.still){ out.innerHTML=h; } else { out.classList.add("out"); setTimeout(function(){out.innerHTML=h;out.classList.remove("out")},300); }
+    history.replaceState(null,"","#"+n);
+  }
+  input.addEventListener("change",function(){ if(input.value) show(+input.value); });
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter"&&input.value){ show(+input.value); input.blur(); } });
+  out.addEventListener("click",function(e){ var b=e.target.closest("button[data-d]"); if(b) show(+input.value+(+b.dataset.d)); });
+  var h=parseInt(location.hash.slice(1),10); if(h) show(h); else input.focus();
+});
+</script><script src="../shared/bar.js" defer></script></body></html>
