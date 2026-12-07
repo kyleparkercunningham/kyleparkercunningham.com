@@ -54,6 +54,8 @@ built, deployed and cut over is `docs/hosting.md`.
 | `content/projects/` | Projects that group works across years |
 | `content/cinema/` | One page per film. Players load only when a visitor presses play (`static/film.js`) |
 | `content/log/` | Dated posts |
+| `data/archive.json` | What the archive holds today: the count and the newest works the front page and footers show. Written by `scripts/archive_now.py` on every build |
+| `data/elsewhere.toml` | The other places the work lives (the 1000, YouTube, Talking to Myself, code poem, the shop, Instagram). The front page's "Now" list reads it; add a place once, here |
 | `content/about/`, `bio/`, `artist-statement/` and siblings | About pages |
 | `templates/` | Tera templates. `base.html` sets descriptions and schema.org structured data |
 | `sass/style.scss` | The stylesheet |

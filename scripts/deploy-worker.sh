@@ -22,6 +22,7 @@ cp data/recently_edited.json data/site_index.json "$keep/"
 trap 'cp "$keep"/*.json data/; rm -rf "$keep"' EXIT
 python3 scripts/update_recently_edited.py
 python3 scripts/generate_site_index.py
+python3 scripts/archive_now.py
 "$ZOLA" build
 python3 scripts/redirects.py
 python3 scripts/finalize_links.py
