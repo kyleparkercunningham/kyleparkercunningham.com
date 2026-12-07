@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>River · Kyle Parker Cunningham</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="river.css">
+</head>
+<body>
+<header class="now page" id="now">
+  <p class="label who">Kyle Parker Cunningham</p>
+  <p class="label where">River</p>
+  <h1 class="today"><span class="now-word">Now</span> <span id="built">&nbsp;</span></h1>
+  <p class="fact" id="tally"></p>
+  <section class="lately" aria-labelledby="lately-h">
+    <h2 class="label" id="lately-h">Lately</h2>
+    <ol id="lately"></ol>
+  </section>
+  <section class="onthisday" id="otd" hidden aria-labelledby="otd-h">
+    <div class="otd-head">
+      <h2 class="label" id="otd-h">On this day</h2>
+      <button type="button" class="quiet" id="otd-hide">Hide</button>
+    </div>
+    <ol id="otd-list"></ol>
+  </section>
+  <button type="button" class="quiet" id="otd-show" hidden>On this day</button>
+</header>
+
+<div class="bar" id="bar">
+  <div class="bar-in page">
+    <div class="kinds" role="group" aria-label="Kind" id="kinds"></div>
+    <div class="opts">
+      <button type="button" class="opt" id="themes-btn" aria-expanded="false" aria-controls="themes">Themes</button>
+      <button type="button" class="opt" id="order-btn">Newest first</button>
+    </div>
+  </div>
+  <div class="themes page" id="themes" hidden role="group" aria-label="Theme"></div>
+  <nav class="rail" id="rail" aria-label="Years"></nav>
+</div>
+
+<main class="page" id="main">
+  <div class="river" id="river" aria-live="off"></div>
+  <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+  <footer class="mouth" id="mouth" hidden>
+    <p class="label">The end of the river</p>
+    <p class="fact" id="mouth-count"></p>
+    <button type="button" class="quiet" id="to-top">Back to now</button>
+  </footer>
+</main>
+
+<script src="river.js"></script>
+<script src="../shared/bar.js" defer></script>
+</body>
+</html>
