@@ -36,6 +36,15 @@ Whose words: `lines[].text`, `talks[].paras[].text`, `writings[].paras[].text` a
 Kyle's, verbatim (talks are whisper transcripts nobody has checked by ear).
 Titles, media, dates and counts are facts. Nothing else in the file is prose.
 
+## The graph
+
+`world.json` also carries `graph`: every thing as a node and every link
+between two things as an edge with its kind and its reason. `world/graph.py`
+makes it from the screened world only, and its docstring is the shape. Each
+kind says who made the link (record, proposal, computed, rule), and a page
+that shows a link shows that too. A system that replaces these placeholder
+files has only to write the same `world.json`.
+
 ## What is automatic and what is not
 
 A talk reaches the world once it is in daybook's `library/talks/talks.json`,

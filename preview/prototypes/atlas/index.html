@@ -171,6 +171,7 @@
       ts.map(function(t){return talkBlock(t,ts.length===1)}).join("")+
       (ts.length?note("That this talk is about this work is the footage log’s reading, not yet Kyle’s say."):'')+
       (w.themes.length?'<div class="sect"><span class="label">It stands on</span></div><div class="chips">'+w.themes.map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>':'')+
+      '<p class="fact" style="margin-top:1.4rem"><a href="../links/#w:'+esc(w.slug)+'">What is next to this, and why</a></p>'+
       (!w.text&&!ls.length&&!ts.length?note("Kyle has not yet said anything about this one that I hold. When he talks about it, it will be here."):'')+
       '</div></div>';
   }
@@ -181,6 +182,7 @@
     app.innerHTML='<h1 class="title">'+esc(t.name)+'</h1>'+
       (t.works.length?'<div class="thumbs">'+t.works.map(function(s){var w=workBy[s];return '<a href="#/work/'+s+'">'+img(w)+'<span class="fact">'+esc(w.title)+'</span></a>'}).join("")+'</div>':'')+
       talkBlock(t,true)+
+      '<p class="fact" style="margin-top:1.4rem"><a href="../links/#t:'+esc(t.id)+'.0">What is next to this, and why</a></p>'+
       '<div class="sect"><span class="label">It landed on</span></div><div class="chips">'+t.themes.map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>'+
       note("This is a machine’s transcript of Kyle talking while he paints. It mishears him in places and nobody has checked it against the recording. Passages that name other people are left out.");
   }
@@ -189,6 +191,7 @@
     var l=lineBy[id]; if(!l){ home(); return; }
     crumb.innerHTML='<a href="#/">Atlas</a> / line';
     app.innerHTML='<div class="it line g3" style="margin-top:4rem"><blockquote style="font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.04;max-width:20ch">'+esc(l.text)+'</blockquote><div class="cap fact" style="margin-top:1.2rem">'+esc(l.kind)+' · '+when(l.date)+' · '+l.mode+'</div></div>'+
+      '<p class="fact" style="margin-top:1.4rem"><a href="../links/#l:'+esc(l.id)+'">What is next to this, and why</a></p>'+
       '<div class="sect"><span class="label">It stands on</span></div><div class="chips">'+l.themes.map(function(x){return '<a href="#/on/'+x+'">'+x+'</a>'}).join("")+'</div>';
   }
 

@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Links · Kyle Parker Cunningham</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+[hidden]{display:none!important}
+.w{max-width:1080px;margin:0 auto;padding:0 clamp(1rem,4vw,2.4rem) 6rem}
+.who{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:1rem 0 .6rem}
+.who a{text-decoration:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) min(38vw,340px);gap:1.6rem;align-items:start;border-top:1px solid var(--ink);padding-top:1.2rem}
+@media(max-width:700px){.top{grid-template-columns:1fr}.map{max-width:300px;margin:0 auto}}
+blockquote{margin:0;font-family:var(--serif)}
+.here blockquote{font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.15;text-wrap:balance}
+.here blockquote.long{font-size:clamp(1.1rem,1.9vw,1.4rem);line-height:1.42;text-wrap:pretty}
+.here img{max-height:52svh;width:auto;max-width:100%}
+.here i{font-family:var(--serif);font-size:1.7rem}
+.map svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.map line{stroke:var(--ink);stroke-opacity:.16}.map line.n1{stroke-opacity:.5}
+.map circle{cursor:pointer;stroke:var(--ink);stroke-width:.6}.map circle:hover{stroke-width:2}
+.map .key{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:.4rem}
+.map .key i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;border:1px solid var(--ink);margin-right:.3rem}
+h2{font-family:var(--mono);font-weight:400;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin:2.2rem 0 0;padding-top:.6rem;border-top:1px solid var(--ink)}
+.nx{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 1.6rem}
+.nx a{display:block;text-decoration:none;padding:1rem 0;border-bottom:1px solid var(--rule,#d8d2c4)}
+.nx a:hover .why{color:var(--hot)}
+.nx blockquote{font-size:1.12rem;line-height:1.32;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.nx img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.nx i{font-family:var(--serif);font-size:1.15rem}
+.why{font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;line-height:1.5;margin-bottom:.5rem;color:var(--muted)}
+.why b{font-weight:500;color:var(--ink)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;background:none;border:1px solid var(--ink);padding:.5rem .9rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.trail{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:.9rem 0 0;line-height:1.7}
+.trail a{color:var(--muted)}
+</style></head><body><div class="w">
+<header class="who"><a class="label" href="../">Kyle Parker Cunningham</a><span class="fact" id="tag">Links</span></header>
+<div id="app"></div>
+<aside class="claude-note" style="margin-top:2.6rem;max-width:62ch"><span class="by">Claude’s note</span><p>Every link here says who made it. “Record” is the archive or the line’s own source. “The footage log’s reading” is a proposal Kyle has not confirmed. “Computed” is arithmetic over his words, dates and colours, and can be wrong or silly. “A word rule” is my keyword sorting, the crudest of the four. The serif is always Kyle, word for word.</p></aside>
+</div>
+<script>
+(function(){
+  var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function when(d){ if(!d) return ""; var p=String(d).split("-"); return p.length<3?p[0]:(+p[2])+" "+M[+p[1]-1]+" "+p[0]; }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]}); }
+  var BY={record:"record",proposal:"the footage log’s reading",computed:"computed",rule:"a word rule"};
+  var NAME={w:"work",l:"line",t:"talk",p:"writing",f:"film"};
+  fetch("../world.json").then(function(r){return r.json()}).then(function(W){
+    var G=W.graph, N=G.nodes, ix={}, adj=N.map(function(){return []}), thing={};
+    N.forEach(function(id,i){ix[id]=i});
+    G.edges.forEach(function(e){ adj[e[0]].push([e[1],e[2],e[3]]); adj[e[1]].push([e[0],e[2],e[3]]); });
+    W.works.forEach(function(x){thing["w:"+x.slug]={k:"w",x:x}});
+    W.lines.forEach(function(x){thing["l:"+x.id]={k:"l",x:x}});
+    W.talks.forEach(function(t){t.paras.forEach(function(p,n){thing["t:"+t.id+"."+n]={k:"t",x:t,p:p,n:n}})});
+    W.writings.forEach(function(d){d.paras.forEach(function(p,n){thing["p:"+d.id+"."+n]={k:"p",x:d,p:p,n:n}})});
+    W.films.forEach(function(x){thing["f:"+x.id]={k:"f",x:x}});
+    document.getElementById("tag").textContent=N.length.toLocaleString()+" things, "+G.edges.length.toLocaleString()+" links";
+    var app=document.getElementById("app"), trail=[];
+    function colour(id){ var t=thing[id]; return t.k==="w"?(t.x.accent||t.x.color||"#999"):t.k==="l"?"#1b1a17":t.k==="t"?"#b8431a":t.k==="p"?"#8c8577":"#f6f3ec"; }
+    function short(id){ var t=thing[id]; return t.k==="w"?t.x.title:t.k==="f"?t.x.title:t.k==="l"?t.x.text:t.p.text; }
+    function src(id){ var t=thing[id];
+      return t.k==="w"?[t.x.year,t.x.medium,t.x.dims].filter(Boolean).join(" · ")
+        :t.k==="l"?[t.x.kind,when(t.x.date),t.x.mode].filter(Boolean).join(" · ")
+        :t.k==="t"?"Paint talk, "+t.x.name+" · "+when(t.x.date)+" · spoken, transcribed"
+        :t.k==="p"?t.x.title+" · "+when(t.x.date)+" · "+t.x.mode
+        :"Film · "+when(t.x.date); }
+    function big(id){ var t=thing[id];
+      if(t.k==="w") return '<img src="'+esc(t.x.img)+'" alt="'+esc(t.x.alt)+'" style="background:'+esc(t.x.color)+'"><p style="margin:.7rem 0 0"><i>'+esc(t.x.title)+'</i></p>'+(t.x.text?'<blockquote class="long" style="margin-top:.6rem;white-space:pre-line">'+esc(t.x.text)+'</blockquote>':'');
+      if(t.k==="f") return '<a href="'+esc(t.x.url)+'"><img src="'+esc(t.x.thumb)+'" alt=""></a><p style="margin:.7rem 0 0"><i>'+esc(t.x.title)+'</i></p>';
+      var s=t.k==="l"?t.x.text:t.p.text; return '<blockquote class="'+(s.length>220?"long":"")+'">'+esc(s)+'</blockquote>'; }
+    function small(id){ var t=thing[id];
+      if(t.k==="w") return '<img loading="lazy" src="'+esc(t.x.thumb)+'" alt="" style="background:'+esc(t.x.color)+'"><div style="margin-top:.4rem"><i>'+esc(t.x.title)+'</i></div>';
+      if(t.k==="f") return '<img loading="lazy" src="'+esc(t.x.thumb)+'" alt=""><div style="margin-top:.4rem"><i>'+esc(t.x.title)+'</i></div>';
+      return '<blockquote>'+esc(t.k==="l"?t.x.text:t.p.text)+'</blockquote>'; }
+    function why(e){ var k=G.kinds[e[1]], s=k.says;
+      if(e[1]==="words") s="both say <b>"+esc(e[2])+"</b>";
+      else if(e[1]==="word") s="both stand on <b>"+esc(e[2])+"</b>";
+      else if(e[1]==="day") s="same day, <b>"+when(e[2])+"</b>";
+      else if(e[1]==="series"||e[1]==="talk"||e[1]==="piece") s=k.says+(e[2]?", <b>"+esc(e[2])+"</b>":"");
+      return s+" · "+BY[k.by]; }
+    var ORDER=["of","about","series","day","words","colour","word","talk","piece"];
+    function map(c){
+      var S=300, h=S/2, n1=adj[c].slice(0,28), seen={}, n2=[]; seen[c]=1; n1.forEach(function(e){seen[e[0]]=1});
+      n1.forEach(function(e,i){ adj[e[0]].slice(0,5).forEach(function(f){ if(!seen[f[0]]&&n2.length<70){seen[f[0]]=1;n2.push([f[0],i])} }); });
+      var pos={}, out="";
+      n1.forEach(function(e,i){ var a=i/n1.length*Math.PI*2-Math.PI/2; pos[e[0]]=[h+Math.cos(a)*70,h+Math.sin(a)*70]; });
+      n2.sort(function(a,b){return a[1]-b[1]}).forEach(function(f,i){ var a=i/n2.length*Math.PI*2-Math.PI/2; pos[f[0]]=[h+Math.cos(a)*132,h+Math.sin(a)*132]; var p=pos[n1[f[1]][0]];
+        out+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+pos[f[0]][0].toFixed(1)+'" y2="'+pos[f[0]][1].toFixed(1)+'"/>'; });
+      n1.forEach(function(e){ var p=pos[e[0]]; out+='<line class="n1" x1="'+h+'" y1="'+h+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'; });
+      function dot(i,r){ var p=pos[i]||[h,h]; return '<circle data-i="'+i+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r+'" fill="'+colour(N[i])+'"><title>'+esc(short(N[i]).slice(0,90))+'</title></circle>'; }
+      n2.forEach(function(f){out+=dot(f[0],4.5)}); n1.forEach(function(e){out+=dot(e[0],8)}); out+=dot(c,13);
+      return '<svg viewBox="0 0 '+S+' '+S+'" role="img" aria-label="What is one and two links away">'+out+'</svg>'+
+        '<div class="key fact"><span><i style="background:#1b1a17"></i>line</span><span><i style="background:#b8431a"></i>talk</span><span><i style="background:#8c8577"></i>writing</span><span><i style="background:linear-gradient(90deg,#c8553a,#d9a441,#5f7f8c)"></i>work, its colour</span><span><i></i>film</span></div>';
+    }
+    function show(id){
+      if(!(id in ix)) id=N[Math.floor(Math.random()*N.length)];
+      var c=ix[id], t=thing[id], es=adj[c].slice().sort(function(a,b){return ORDER.indexOf(a[1])-ORDER.indexOf(b[1])});
+      if(trail[trail.length-1]!==id) trail.push(id); if(trail.length>7) trail.shift();
+      var whole=t.k==="w"?"../atlas/#/work/"+t.x.slug:t.k==="t"?"../atlas/#/talk/"+t.x.id:t.k==="p"?"../atlas/#/writing/"+t.x.id:t.k==="f"?t.x.url:(t.x.works.length?"../atlas/#/work/"+t.x.works[0]:"");
+      app.innerHTML='<div class="top"><div class="here"><p class="label">'+NAME[t.k]+'</p>'+big(id)+'<p class="fact" style="margin-top:.8rem">'+esc(src(id))+'</p>'+
+        '<div class="row">'+(whole?'<a class="btn" href="'+esc(whole)+'">'+(t.k==="t"?"The whole talk":t.k==="p"?"The whole piece":t.k==="f"?"Watch it":t.k==="l"?"The work it was said of":"Its page")+'</a>':'')+'<button class="btn" id="far">Somewhere far from here</button></div>'+
+        (trail.length>1?'<p class="trail">You came by: '+trail.slice(0,-1).map(function(x){return '<a href="#'+esc(x)+'">'+esc(short(x).slice(0,34))+'</a>'}).join(" → ")+'</p>':'')+'</div>'+
+        '<div class="map">'+map(c)+'</div></div>'+
+        '<h2>Next to this, and why · '+es.length+'</h2>'+(es.length?'<div class="nx">'+es.map(function(e){return '<a href="#'+esc(N[e[0]])+'"><div class="why">'+why(e)+'</div>'+small(N[e[0]])+'</a>'}).join("")+'</div>':'<p class="fact" style="margin-top:1rem">Nothing is linked to this yet, beyond the words it stands on.</p>');
+      document.getElementById("far").onclick=far; window.scrollTo(0,0);
+    }
+    function far(){ // a thing no link in two steps reaches
+      var c=ix[location.hash.slice(1)], near={}; if(c!=null){near[c]=1; adj[c].forEach(function(e){near[e[0]]=1; adj[e[0]].forEach(function(f){near[f[0]]=1})});}
+      var i, n=0; do{ i=Math.floor(Math.random()*N.length); n++; }while((near[i]||adj[i].length<3)&&n<200); location.hash=N[i]; }
+    app.addEventListener("click",function(e){ var d=e.target.closest("circle[data-i]"); if(d) location.hash=N[+d.dataset.i]; });
+    window.addEventListener("hashchange",function(){show(decodeURIComponent(location.hash.slice(1)))});
+    if(location.hash.length>1) show(decodeURIComponent(location.hash.slice(1)));
+    else { var hubs=N.filter(function(_,i){return adj[i].length>=8}); location.replace("#"+hubs[Math.floor(Math.random()*hubs.length)]); }
+  });
+})();
+</script>
+<script src="../shared/bar.js" defer></script></body></html>

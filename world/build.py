@@ -15,6 +15,7 @@ the tape) and is deployed only to the key-gated preview.
     python3 world/build.py --offline  # reuse the last archive and film fetch
 """
 import json, re, sys, urllib.request, datetime, hashlib
+import graph
 from pathlib import Path
 import talks as talks_reader
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -244,6 +245,7 @@ def main():
                    "talk_words": sum(t["words"] for t in talks), "held_paragraphs": held,
                    "writings": len(writings), "writing_words": sum(d["words"] for d in writings)},
         "works": works, "lines": lines, "talks": talks, "films": films, "writings": writings, "themes": themes, "arrivals": arrivals,
+        "graph": graph.build(works, lines, talks, films, writings),
     }
     (OUT / "world.json").write_text(json.dumps(world, ensure_ascii=False, separators=(",", ":")))
     c = world["counts"]
@@ -251,6 +253,9 @@ def main():
           f"{(OUT / 'world.json').stat().st_size // 1024} KB")
     print("  works with a talk:", sum(1 for w in works if w["talks"]), "· works with his lines:", sum(1 for w in works if w["lines"]),
           "· works with his text:", sum(1 for w in works if w["text"]))
+    by, reach = graph.census(world["graph"])
+    print("  links:", ", ".join(f"{k} {n}" for k, n in by.most_common()))
+    print("  things with a link beyond their own talk or piece:", ", ".join(f"{k} {a}/{b}" for k, (a, b) in reach.items()))
     for k, v in themes.items():
         print(f"  {k:12s} {len(v['lines']):4d} lines {len(v['talks']):4d} talk passages {len(v['works']):4d} works")
 
